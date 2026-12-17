@@ -12,9 +12,9 @@ export function mountExpand(root, options = {}) {
     function render() {
       root.dataset.active = String(expanded);
       button.setAttribute('aria-pressed', String(expanded));
-      button.setAttribute('aria-label', expanded ? "Exit fullscreen" : "Enter fullscreen");
-      label.textContent = expanded ? "Exit fullscreen" : "Enter fullscreen";
-      status.textContent = expanded ? "Display is expanded. Activate again to collapse it." : "Display is compact.";
+      button.setAttribute('aria-label', expanded ? "전체 화면 끄기" : "전체 화면 켜기");
+      label.textContent = expanded ? "전체 화면 끄기" : "전체 화면 켜기";
+      status.textContent = expanded ? "전체 화면입니다. 다시 누르면 돌아갑니다." : "일반 화면입니다.";
     }
     function setExpanded(value, emit = false) {
       const next = Boolean(value);
@@ -48,9 +48,9 @@ export function mountPin(root, options = {}) {
     function render() {
       root.dataset.active = String(pinned);
       button.setAttribute('aria-pressed', String(pinned));
-      button.setAttribute('aria-label', pinned ? "Unpin tip" : "Pin to HUD");
-      label.textContent = pinned ? "Unpin tip" : "Pin to HUD";
-      status.textContent = pinned ? "Tip is pinned. Activate again to unpin." : "Tip is not pinned.";
+      button.setAttribute('aria-label', pinned ? "팁 고정 해제" : "HUD에 고정");
+      label.textContent = pinned ? "팁 고정 해제" : "HUD에 고정";
+      status.textContent = pinned ? "팁을 고정했습니다. 다시 누르면 고정을 해제합니다." : "팁이 고정되어 있지 않습니다.";
     }
     function setPinned(value, emit = false) {
       const next = Boolean(value);
@@ -82,8 +82,8 @@ export function mountView(root, options = {}) {
     const activeElement = () => root.getRootNode().activeElement;
     function render() {
       const list = mode === 'list'; root.dataset.active = String(list); button.setAttribute('aria-pressed', String(list));
-      label.textContent = list ? 'Back to menu' : 'Hangar'; button.setAttribute('aria-label', label.textContent);
-      status.textContent = list ? 'Overview is active.' : 'Individual view is active.';
+      label.textContent = list ? '메뉴로 돌아가기' : '격납고'; button.setAttribute('aria-label', label.textContent);
+      status.textContent = list ? '전체 보기가 켜져 있습니다.' : '개별 보기가 켜져 있습니다.';
     }
     function setView(value, emit = false) {
       if (destroyed || !['grid','list'].includes(value) || value === mode) return false;
