@@ -7,8 +7,12 @@ export function embedFonts(css) {
     const file = new URL(name + '/files/' + name + '-latin-' + weight + '-normal.woff2', fontRoot)
     return 'data:font/woff2;base64,' + readFileSync(file).toString('base64')
   }
+  const korean = 'data:font/woff2;base64,' + readFileSync(new URL('../src/AegisKorean.woff2', import.meta.url)).toString('base64')
   return css.replace('UI_FONT', font('oxanium', 600))
             .replace('DISPLAY_FONT', font('barlow-condensed', 800))
+            .replaceAll('KO_FONT', korean)
+            .replace(/@font-face\{[^}]*\}|(font(?:-family)?:[^;{}]*?)(\b(?:Type|Display|Bold|system-ui)|"Segoe UI")(?=\s*[,;}])/g,
+              (rule, property, family) => property ? `${property}${family},AegisKorean` : rule)
 }
 
 export function fontLicense(name) {
