@@ -137,7 +137,7 @@ assert.equal(coach.textContent,'View')
 assert.equal(control.textContent,'View')
 assert.equal(lift.textContent,'A')
 assert.equal(pier.textContent,'View+↓')
-assert.match(pier.nextElementSibling.textContent,/Press X to select/)
+assert.match(pier.nextElementSibling.textContent,/X로 놀이기구를 선택/)
 assert.equal(tip.textContent,'Aegis field absorbs up to three attacks in 3.2 s.')
 assert.deepEqual(hud.children.map(el=>el.dataset.padLabel),['RT','LT','↑','→','↓','←','LB↑','LB→','LB↓','LB←'])
 lesson.textContent='Tap V to flip.'

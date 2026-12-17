@@ -21,7 +21,8 @@ try {
       await page.click('#manualTab3')
     }
     for (const href of ['https://github.com/Mnilax/aegis','https://x.com/mnilax']) {
-      const link = page.locator('a[href="' + href + '"]')
+      const credits = file === 'AEGIS.html' ? '#guide .projectCredits' : 'header .credits'
+      const link = page.locator(`${credits} a[href="${href}"]`)
       await link.scrollIntoViewIfNeeded()
       await link.click({trial:true})
     }

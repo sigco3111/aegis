@@ -48,7 +48,7 @@ try{
  if(measure)await page.setViewportSize({width:1920,height:1080})
  await page.click('#pier')
  await page.waitForSelector('#ride:visible')
- await page.waitForFunction(()=>document.querySelector('#ride').textContent.includes('Riptide'))
+ await page.waitForFunction(()=>document.querySelector('#ride').textContent.includes('립타이드'))
  const snap=async n=>{
    if(measure){
      timings[n]=await page.evaluate(async()=>{
@@ -72,7 +72,7 @@ try{
  }
  const frames=n=>page.evaluate(n=>new Promise(r=>{const frame=()=>--n?requestAnimationFrame(frame):r();requestAnimationFrame(frame)}),n)
  await frames(15);await snap('gate')
- for(const [i,name] of ['Riptide','Skyspin','Orbit','Sundial'].entries()){
+ for(const [i,name] of ['립타이드','스카이스핀','오빗','선다이얼'].entries()){
    if(i){await page.keyboard.press('g');await frames(4)}
    for(let j=0;j<i;j++)await page.keyboard.press('y')
    await page.waitForFunction(n=>document.querySelector('#ride').innerText.includes(n),name)

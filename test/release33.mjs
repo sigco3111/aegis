@@ -87,9 +87,9 @@ try{
  await page.click('#hangar')
  await page.click('#pier')
  await page.waitForSelector('#ride:visible')
- await page.waitForFunction(()=>document.querySelector('#ride').textContent.includes('Riptide'))
+ await page.waitForFunction(()=>document.querySelector('#ride').textContent.includes('립타이드'))
  await frames(15);await snap('gate')
- for(const [i,name] of ['Riptide','Skyspin','Orbit','Sundial'].entries()){
+ for(const [i,name] of ['립타이드','스카이스핀','오빗','선다이얼'].entries()){
    if(i){await page.keyboard.press('g');await frames(4)}
    for(let j=0;j<i;j++)await page.keyboard.press('y')
    await page.waitForFunction(n=>document.querySelector('#ride').innerText.includes(n),name)
