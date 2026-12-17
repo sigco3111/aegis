@@ -19,6 +19,7 @@ https://x.com/mnilax
 | Renderer and 3D utilities | [Three.js](https://github.com/mrdoob/three.js) · MIT |
 | Controls and tabs | [SL UI Library](https://github.com/SLtowl/sl-ui-library) by SLtowl · [MIT](src/sl/LICENSE) · [source revisions](src/sl/receipt.json) |
 | Type | [Oxanium](https://fontsource.org/fonts/oxanium) and [Barlow Condensed](https://fontsource.org/fonts/barlow-condensed) · SIL Open Font License |
+| Hangul type (Korean fork) | Aegis Korean, an embedded subset of [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) · [SIL Open Font License 1.1](src/OFL-AegisKorean.txt) |
 | Sky and street | Resized maps from Poly Haven, [Kloofendal 48d Partly Cloudy Pure Sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) and [Asphalt 02](https://polyhaven.com/a/asphalt_02) · CC0 |
 | Sound | [Recording authors, source pages and edits](src/audio24/CREDITS.md) · CC0 source recordings |
 
