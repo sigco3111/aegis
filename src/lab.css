@@ -46,4 +46,7 @@ footer{padding-top:2vh;border-top:1px solid #9db8d339}
   #run,#back,#forward{font-size:12px;padding:8px}
   #track{min-width:50px}
 }
-header .credits{pointer-events:auto;font:12px system-ui;color:#b8cbd8;text-align:center}header .credits a{display:inline;padding:0;border:0;background:none;color:#8feaff;box-shadow:none;text-decoration:underline}@media(max-width:720px){header .credits{position:absolute;top:100%;left:0}}
+header .credits{pointer-events:auto;font:12px AegisKorean,system-ui,sans-serif;color:#b8cbd8;text-align:center}header .credits a{display:inline;padding:0;border:0;background:none;color:#8feaff;box-shadow:none;text-decoration:underline}@media(max-width:720px){header .credits{position:absolute;top:100%;left:0}}
+
+:lang(ko) aside p{max-width:none;word-break:keep-all;overflow-wrap:break-word;margin-top:8px;line-height:1.48}
+@media(max-height:760px){:lang(ko) aside section{margin-top:3vh}}
