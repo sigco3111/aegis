@@ -36,6 +36,7 @@ const V=T.Vector3,clamp=T.MathUtils.clamp,by=id=>document.getElementById(id)
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k))
 const up=new V(0,1,0),down=new V(0,-1,0)
 const canvas=by('game')
+import {flightLabelKo, suitNameKo, weatherLabelKo} from './ko-ui.js'
 import {suits} from './suits.js'
 import {pilotActions} from './pilot-actions.js'
 async function launch(){
@@ -70,12 +71,12 @@ async function launch(){
    lighting=value
    const sunset=lighting??launchAssist
    view.sunset(sunset)
-   const label=lighting==null?'Auto':sunset?'Sunset':'Day'
+   const label=lighting==null?'자동':sunset?'석양':'낮'
    by('lightMode').querySelector('span').textContent=label
-   by('lightMode').setAttribute('aria-label','City light · '+label)
-   by('lightMode').title='City light [N] · '+label+' · Auto selects sunset at the launch deck'
+   by('lightMode').setAttribute('aria-label','도시 조명 · '+label)
+   by('lightMode').title='도시 조명 [N] · '+label+' · 자동 모드에서는 발사대에 석양이 비칩니다'
    by('lightMode').classList.toggle('evening',!!lighting)
-   if(mode==='play')notify(sunset?'Sunset':'Daylight',1.14)
+   if(mode==='play')notify(sunset?'석양':'낮',1.14)
    if(mode==='pause')view.render(time,pos,0,0,vel)
  }
  let suitTime=-1,latchIndex=0
@@ -97,11 +98,11 @@ async function launch(){
  let since=0,frameCount=0,scale=1,shakeTime=0,lastfps=60
  let wingCarry=false
  let deckLoad=0,launchAssist=false,tracking=0,opening=0,launchChase=0,launchAge=5
- const launchTip='Hold W + Shift   /   Lean and launch',jumpTip='Take off with Space, then tap U'
- const padLaunch='Left stick ↑ + RB   /   Lean and launch',psLaunch=padLaunch.replace('RB','R1')
- const padJump='Take off with A, then LB + LT',psJump='Take off with ✕, then L1 + L2'
+ const launchTip='W + Shift 길게 누르기 / 몸을 기울여 발사',jumpTip='Space로 이륙한 다음 U 키를 누르세요'
+ const padLaunch='왼쪽 스틱 ↑ + RB / 몸을 기울여 발사',psLaunch=padLaunch.replace('RB','R1')
+ const padJump='A로 이륙한 다음 LB + LT를 누르세요',psJump='✕로 이륙한 다음 L1 + L2를 누르세요'
  let touch,carrier,deckFight,invasion,encounterVisible=false
- const hintFor=(keys,ps,xbox)=>touch?.enabled?(keys===launchTip?'Push the stick fully forward to launch':'Tap Lift, then Moves'): document.body.dataset.input==='gamepad'?document.body.dataset.pad==='ps'?ps:xbox:keys
+ const hintFor=(keys,ps,xbox)=>touch?.enabled?(keys===launchTip?'스틱을 끝까지 밀어 발사하세요':'상승한 다음 기동 버튼을 누르세요'): document.body.dataset.input==='gamepad'?document.body.dataset.pad==='ps'?ps:xbox:keys
  let practiceStart=false,padOpen=true,nextPadCheck=0
  let brace=0,braceTimer=0,preload=0,lastGust=-20
  let winding=false,queuedShot=false,orbit=0,orbitHold=0,ramTargetCD=0
@@ -119,7 +120,7 @@ async function launch(){
   rebound:()=>flying&&!diving&&aero.spring(pos,vel,direction(yaw,0),true),
    kick:(amount,light,hold=0)=>{shake=Math.max(shake,amount);glare=Math.max(glare,light);stutter=Math.max(stutter,hold)},
   knocked:()=>{
-    by('retry').firstElementChild.textContent=invasion.active?'Retry invasion':actions.incidents.active?'Retry patrol':'Retry encounter'
+    by('retry').firstElementChild.textContent=invasion.active?'침공 재시도':actions.incidents.active?'순찰 재시도':'전투 재시도'
     document.body.classList.add('knocked');gear.clear();clearKeys()
     flying=false;landed=true;diving=false;vel.setScalar(0)
     if(document.pointerLockElement===canvas)document.exitPointerLock()
@@ -133,8 +134,8 @@ async function launch(){
    if(on&&zoomTarget)inspect()
    document.body.classList.toggle('overview',on);bay.overview(on)
    gallery.setView(on?'list':'grid')
-   by('gallery').title=on?'Back to menu [G]':'Hangar [G]'
-   document.querySelector('.picker').setAttribute('aria-label',on?'Select armor':'Equipped armor')
+   by('gallery').title=on?'메뉴로 돌아가기 [G]':'격납고 [G]'
+   document.querySelector('.picker').setAttribute('aria-label',on?'슈트 선택':'장착한 슈트')
    // G can follow a pause-menu click before the browser blurs its hidden
    // button. Keep Enter on the visible hangar controls in that same frame.
    if(on)by('gallery').focus({preventScroll:true})
@@ -202,7 +203,7 @@ async function launch(){
      by('forceStat').textContent=kit.damage.toFixed(2)
      by('timeStat').textContent=(1/kit.charge).toFixed(1)
    }
-   by('suitName').textContent=by('suitHud').textContent=kit.title.toUpperCase()
+   by('suitName').textContent=by('suitHud').textContent=suitNameKo(kit.title)
    by('suitLabel').textContent=String(suit+1).padStart(2,'0')+' / '+suits.length
    by('spec').textContent=kit.spec
    const detail=by('driveInfo')
@@ -332,14 +333,14 @@ async function launch(){
    if(floor)return startOnDeck(floor)
    // Keep the player's destruction when restarting without Restore city.
    streetStart()
-   notify('Launch deck damaged   /   Starting at street level',3.3)
+   notify('발사대 파손 / 지상에서 시작합니다',3.3)
  }
  // This shortcut moves the pilot, never the world. Keep the current suit,
  // patrol health, cooldowns, battery, gate progress and all damage intact.
  function recallTower(){
-   if(actions.busy||rupture)return notify(actions.holding?'Release the vehicle first':'Finish your move first',1.2)
+   if(actions.busy||rupture)return notify(actions.holding?'먼저 차량을 놓으세요':'진행 중인 동작을 먼저 마치세요',1.2)
    const floor=deckFloor()
-   if(!floor)return notify('Launch deck damaged   /   Pause and restore city to rebuild',3.3)
+   if(!floor)return notify('발사대 파손 / 일시 정지 메뉴에서 도시를 복구하세요',3.3)
    stats.flush();clearKeys();gear.clear();clearMotion()
    startOnDeck(floor)
    stats.anchor()
@@ -399,12 +400,12 @@ async function launch(){
    mode='pause';document.body.dataset.mode=mode;clearKeys();stats.flush()
    if(document.pointerLockElement===canvas)document.exitPointerLock()
    by('meridian').disabled=carrier.falling||carrier.wrecked||actions.dead
-   by('meridian').querySelector('small').textContent=carrier.falling||carrier.wrecked?'Skyport down':'Visit the skyport'
-   by('restart').querySelector('span').textContent=invasion.active?'Restart invasion':'Restore city'
-   by('start').firstElementChild.textContent='Resume'
-   by('start').querySelector('small').textContent='Continue playing'
-   by('course').querySelector('small').textContent=course.active?'Leave the course':'Race the clock'
-   by('course').querySelector('span').textContent=course.active?'Free flight':'Gate run'
+   by('meridian').querySelector('small').textContent=carrier.falling||carrier.wrecked?'공중 기지 추락':'공중 기지로 이동'
+   by('restart').querySelector('span').textContent=invasion.active?'침공 재시작':'도시 복구'
+   by('start').firstElementChild.textContent='계속하기'
+   by('start').querySelector('small').textContent='플레이를 계속하세요'
+   by('course').querySelector('small').textContent=course.active?'레이스를 나갑니다':'기록에 도전하세요'
+   by('course').querySelector('span').textContent=course.active?'자유 비행':'게이트 레이스'
    sound.update(false,0,0,false)
  }
  function menu(){
@@ -412,13 +413,13 @@ async function launch(){
    clearKeys();course.clear();actions.clear();reset(false)
    mode='home';document.body.dataset.mode=mode
    manual.hide()
-   by('start').firstElementChild.textContent='Free flight'
-   by('start').querySelector('small').textContent='Explore the city'
-   by('course').querySelector('small').textContent='Race the clock'
-   by('course').querySelector('span').textContent='Gate run'
+   by('start').firstElementChild.textContent='자유 비행'
+   by('start').querySelector('small').textContent='도시를 둘러보세요'
+   by('course').querySelector('small').textContent='기록에 도전하세요'
+   by('course').querySelector('span').textContent='게이트 레이스'
    scene.userData.speedLines=0;by('flash').style.opacity=0
    bay.scene.add(hero.root);hero.root.visible=true
-   by('zoom').lastElementChild.textContent='Inspect suit'
+   by('zoom').lastElementChild.textContent='슈트 살펴보기'
    zoom=zoomTarget=0;displayYaw=2.76
    sound.update(false,0,0,false)
  }
@@ -439,15 +440,15 @@ async function launch(){
  }
  function syncMute(enabled){
    by('sound').setAttribute('aria-pressed',String(enabled))
-   by('sound').title=enabled?'Mute sound [M]':'Enable sound [M]'
+   by('sound').title=enabled?'음소거 [M]':'소리 켜기 [M]'
    by('waves').setAttribute('d',enabled?'M15 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6')
  }
  by('start').onclick=()=>play()
  by('pier').onclick=()=>{if(mode==='home'){play();visitPier()}}
  function freeRoam(){return !actions.dead&&!course.active&&!actions.incidents.active&&!invasion.active}
  function visitMeridian(){
-   if(carrier.falling||carrier.wrecked||actions.dead)return notify('Skyport down   /   Restore city',1.8)
-   if(actions.busy||rupture)return notify('Finish your move first',1.2)
+   if(carrier.falling||carrier.wrecked||actions.dead)return notify('공중 기지 추락 / 도시를 복구하세요',1.8)
+   if(actions.busy||rupture)return notify('진행 중인 동작을 먼저 마치세요',1.2)
    stats.flush();clearKeys();gear.clear();clearMotion()
    const safe=carrier.deckAt(0,12)
    pos.copy(carrier.world(new V(0,safe?.035:12,12)))
@@ -460,8 +461,8 @@ async function launch(){
  by('meridian').onclick=()=>{play();visitMeridian()}
  by('invasion').onclick=()=>play(false,true,false,false,true)
  function visitPier(){
-   if(!freeRoam())return notify('Northstar Pier   /   Switch to Free flight',2.1)
-   if(actions.busy||rupture)return notify('Finish your move first',1.2)
+   if(!freeRoam())return notify('노스스타 부두 / 자유 비행으로 전환하세요',2.1)
+   if(actions.busy||rupture)return notify('진행 중인 동작을 먼저 마치세요',1.2)
    stats.flush();clearKeys();gear.clear();clearMotion()
    pier.stop();pos.set(-208,4.15,-987);pitch=.034;camDist=5;offset=.41
    heading.copy(direction(yaw,pitch));lateral.set(1,0,0)
@@ -470,7 +471,7 @@ async function launch(){
  const prompt=by('ride'),rideChoice=by('rideChoice')
  function rideInfo(){
    const pick=!pier.riding&&freeRoam()&&pier.offer(pos)
-   const label=pier.riding?pier.name+'   /   Exit ride':pick?'Ride '+pier.title(pick):''
+   const label=pier.riding?pier.name+' / 내리기':pick?'탑승: '+pier.title(pick):''
    rideChoice.hidden=!pick||!pier.atGate(pos)
    prompt.hidden=!label
    if(label&&prompt.lastElementChild.textContent!==label)prompt.lastElementChild.textContent=label
@@ -503,7 +504,7 @@ async function launch(){
  function inspect(){
    if(mode!=='home')return
    if(bay.isOverview)overview(false)
-   zoomTarget=1-zoomTarget;by('zoom').lastElementChild.textContent=zoomTarget?'Full suit':'Inspect suit'
+   zoomTarget=1-zoomTarget;by('zoom').lastElementChild.textContent=zoomTarget?'슈트 전체 보기':'슈트 살펴보기'
    document.body.classList.toggle('inspecting',!!zoomTarget)
  }
  by('zoom').onclick=inspect
@@ -527,13 +528,14 @@ async function launch(){
  function changeWeather(){
    const w=view.weather
    const name=w.next(mode!=='play')
-   const caption=w.label==='Auto'?'Weather':w.label
+   const label=weatherLabelKo(w.label)
+   const caption=name==='auto'?'날씨':label
    const ui=by('weatherMode')
    ui.dataset.weather=name
    ui.querySelector('span').textContent=caption
-   ui.title='Weather [O] · '+w.label
-   ui.setAttribute('aria-label','Weather · '+w.label)
-   if(mode==='play')notify('Weather · '+w.label,1.4)
+   ui.title='날씨 [O] · '+label
+   ui.setAttribute('aria-label','날씨 · '+label)
+   if(mode==='play')notify('날씨 · '+label,1.4)
    if(mode==='pause')view.render(time,pos,0,0,vel)
    sound.click()
  }
@@ -620,7 +622,7 @@ async function launch(){
      if(k==='Space')acro.arm()
      const sign=+pressed('KeyD')-pressed('KeyA')
      if(!actions.busy&&!aero.busy&&(k==='KeyU'||k==='KeyV'&&sign)){
-       if(!acro.begin(k,sign,vel,yaw,pos.y)&&acro.ceiling)notify('Too close to the flight ceiling',1.25)
+       if(!acro.begin(k,sign,vel,yaw,pos.y)&&acro.ceiling)notify('비행 한계 고도에 너무 가깝습니다',1.25)
        return
      }
      if(!acro.name)aero.key(k,pos,vel,heading,lateral)
@@ -728,7 +730,7 @@ async function launch(){
        vel.copy(direction(yaw,.125)).multiplyScalar(Math.min(kit.boost,54))
        pos.y+=.045
        aero.ignition(pos,heading,vel,suit?kit.color:null)
-       notify('Airborne',.78)
+       notify('이륙',.78)
      }
    }
    heading.copy(direction(yaw,pitch));lateral.set(Math.cos(yaw),0,-Math.sin(yaw))
@@ -887,7 +889,7 @@ async function launch(){
    if(pos.y>CEILING){pos.y=CEILING;vel.y=Math.min(0,vel.y)}
    if(Math.abs(pos.x)>895||pos.z>895||pos.z< -1311){
      pos.x=clamp(pos.x,-895,895);pos.z=clamp(pos.z,-1311,895)
-     notify('City limits   /   R to return',1.4)
+     notify('도시 경계 / R 키로 복귀',1.4)
    }
    aim=damp(aim,+rmb,13,dt)
    const raised=((lmb||rmb||queuedShot)&&actions.canFire)||(rupture&&rupture.age<.5)
@@ -1220,7 +1222,7 @@ async function launch(){
    setText(by('alt'),Math.round(Math.max(0,pos.y+5)))
    by('charge').style.transform='scaleX('+power+')'
    by('charge').style.background=lockedOut?'#ff7626':''
-   setText(by('stance'),(acro.name||aero.label||actions.label||(gear.latched?'Tether':null)||(glidePose>.45?'Skid':null)||(diving?'Diving':flying?(wingCarry?'Glide':boost>.36?'Boost':vel.length()>3?'Flight':'Hover'):(landed?'Ground':'Free fall'))).toUpperCase())
+   setText(by('stance'),flightLabelKo(acro.name||aero.label||actions.label||(gear.latched?'Tether':null)||(glidePose>.45?'Skid':null)||(diving?'Diving':flying?(wingCarry?'Glide':boost>.36?'Boost':vel.length()>3?'Flight':'Hover'):(landed?'Ground':'Free fall'))))
    by('pulse').classList.toggle('hot',lmb&&!rmb);by('laser').classList.toggle('hot',rmb)
    by('burst').classList.toggle('hot',shockCD>3.12)
    setText(by('burst').lastElementChild,shockCD>0?shockCD.toFixed(1):'Q')
@@ -1259,11 +1261,11 @@ async function launch(){
      ()=>touch.enabled?[]:[deckFight.preflight(),...invasion.prepare()])
  }
  if(!stepping)preflight()
- by('start').disabled=false;by('start').firstElementChild.textContent='Free flight'
+ by('start').disabled=false;by('start').firstElementChild.textContent='자유 비행'
  document.body.dataset.mode=mode
  function drawMeter(dt){
    if(meter.hidden)return
-   if(mode==='pause'||document.hidden){frames=msTotal=0;meter.textContent='PAUSED';return}
+   if(mode==='pause'||document.hidden){frames=msTotal=0;meter.textContent='일시 정지';return}
    msTotal+=dt*1000;frames++
    if(msTotal<500)return
    const ms=msTotal/frames

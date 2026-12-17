@@ -194,3 +194,12 @@ body.touch33[data-mode=play]:not(.knocked) #touch33{
 #touchHelp33 button:first-child{float:right;width:40px}
 #touchHelp33 button:last-child{padding:0 15px;gap:8px;font-size:14px;color:var(--ice)}
 
+/* Korean wrap and credits. */
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+#menu .ko-credit{position:absolute;z-index:4;top:calc(4.4vh + 54px);right:var(--pad);font-size:11px;color:#e1edf6;padding:5px 8px;background:#071422d9;border-radius:4px}
+.ko-credit a{color:#94e8ff;text-decoration:underline}
+:lang(ko) #menu h1::after{content:'이지스 한국어판';display:block;color:#e0f0ff;line-height:1.4;font-family:Type,sans-serif;font-size:clamp(11px,1.5vw,21px);letter-spacing:.04em;margin-top:5px}
+:lang(ko) .actions button small{letter-spacing:0}
+:lang(ko) #touch33 button span{letter-spacing:0;line-height:1.1;text-align:center;max-width:95%}
+@media(max-width:600px){.touch33 #menu .ko-credit{top:calc(var(--tt) + var(--edge) + 12px);right:var(--tr);font-size:9px;max-width:46vw;text-align:right}}
+@media(max-height:460px) and (min-aspect-ratio:11/10){.touch33 #menu .ko-credit{top:calc(var(--tt) + var(--edge) + 7px);right:var(--tr);font-size:9px}}

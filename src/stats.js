@@ -130,11 +130,11 @@ function clock(seconds){
     .map(n=>String(n).padStart(2,'0')).join(':')
 }
 export const milestones=[
-  ['First sortie','flight',1500,'1.5 km in flight'],
-  ['Street runner','run',500,'500 m on foot'],
-  ['High ceiling','altitude',300,'300 m altitude'],
-  ['On patrol','incidents',2,'2 incidents resolved'],
-  ['Demolition','collapses',3,'3 buildings down']
+  ['첫 출격','flight',1500,'1.5 km 비행'],
+  ['거리의 주자','run',500,'500 m 달리기'],
+  ['하늘 높이','altitude',300,'고도 300 m'],
+  ['순찰 중','incidents',2,'사건 2건 해결'],
+  ['철거 작업','collapses',3,'건물 3채 붕괴']
 ]
 function bindStats(panel,stats,click){
   const by=id=>document.getElementById(id)
@@ -145,7 +145,7 @@ function bindStats(panel,stats,click){
     if(total.disabled&&all)return show(false)
     total.setAttribute('aria-pressed',String(all))
     session.setAttribute('aria-pressed',String(!all))
-    by('statsStorage').textContent=stats.persistent?'Saved in this browser':'Session only'
+    by('statsStorage').textContent=stats.persistent?'이 브라우저에 저장됨':'이번 플레이에만 적용'
     for(const el of panel.querySelectorAll('[data-metric]')){
       const key=el.dataset.metric,n=data[key]
       el.textContent=key==='time'?clock(n):

@@ -5,13 +5,15 @@ import {ionFront} from './aero.js'
 import {effects} from './effects.js'
 import {specials} from './specials.js'
 import {suits} from './suits.js'
+import {suitNameKo} from './ko-ui.js'
 const $=id=>document.getElementById(id)
 const V=T.Vector3,step=1/60,clamp=T.MathUtils.clamp
+const sceneNames={Ground:'지상',Air:'공중',Combat:'전투',Systems:'시스템'}
 const scenes={
-  Ground:[['run','Run'],['sprint','Sprint'],['stop','Sprint and stop'],['curve','Bend run'],['side','Strafe'],['back','Backpedal'],['idle','Idle'],['launch','Lift-off'],['land','Touchdown'],['hard','Kneeling landing'],['skate','Skid landing'],['backroll','Back roll'],['rollRise','Roll into flight'],['takeoff','Runway launch']],
-  Air:[['hover','Hover'],['flight','Cruise'],['boost','Afterburner'],['drift','Bank and drift'],['carve','Power turn'],['arrest','Air brake'],['flip','Somersault'],['vault','Back vault'],['roll','Barrel roll'],['dive','Dive'],['ram','Wall brace'],['push','Wall kick'],['corkL','Left corkscrew'],['corkR','Right corkscrew'],['loop','Vertical loop'],['airdrop','Air drop']],
-  Combat:[['airCombo','Air intercept'],['knee','Knee and rebound'],['combo','Jab / cross / kick'],['punch','Jab'],['cross','Cross'],['kick','Kick'],['uppercut','Uppercut'],['block','Guard'],['parry','Counter'],['dodge','Evade'],['hurt','Hit reaction'],['ko','Knockdown']],
-  Systems:[['assembly','Suit up'],['pulse','Alternating palms'],['beam','Twin beam'],['chest','Core burst'],['salvo','Salvo'],['flame','Flame jets'],['sweep','Solar sweep'],['shock','Shock wave'],['fracture','Fracture'],['slam','Ground slam'],['carry','Lift and throw']]
+  Ground:[['run','달리기'],['sprint','전력 질주'],['stop','질주 후 정지'],['curve','곡선 달리기'],['side','옆걸음'],['back','뒷걸음'],['idle','대기'],['launch','이륙'],['land','착지'],['hard','무릎 착지'],['skate','슬라이딩 착지'],['backroll','뒤구르기'],['rollRise','구르며 이륙'],['takeoff','발사대 이륙']],
+  Air:[['hover','제자리 비행'],['flight','순항'],['boost','애프터버너'],['drift','기울이며 드리프트'],['carve','급선회'],['arrest','공중 제동'],['flip','공중제비'],['vault','뒤로 뛰어오르기'],['roll','배럴 롤'],['dive','급강하'],['ram','벽에 버티기'],['push','벽 차기'],['corkL','왼쪽 코르크스크루'],['corkR','오른쪽 코르크스크루'],['loop','수직 루프'],['airdrop','공중 투하']],
+  Combat:[['airCombo','공중 요격'],['knee','무릎 공격 후 반동'],['combo','잽 / 크로스 / 발차기'],['punch','잽'],['cross','크로스'],['kick','발차기'],['uppercut','어퍼컷'],['block','방어'],['parry','반격'],['dodge','회피'],['hurt','피격 반응'],['ko','넘어짐']],
+  Systems:[['assembly','슈트 조립'],['pulse','양손 교대 사격'],['beam','쌍열 빔'],['chest','코어 폭발'],['salvo','일제사격'],['flame','화염 분사'],['sweep','태양 휩쓸기'],['shock','충격파'],['fracture','지면 파쇄'],['slam','지면 강타'],['carry','들어 던지기']]
 }
 const times={punch:.365,cross:.435,kick:.58,uppercut:.593,parry:.405,dodge:.46,block:.87,hurt:.34,ko:1.04,shock:.63,fracture:1.02,launch:.5,slam:.6,chest:1.1,salvo:1.25,sweep:1.65,flame:1.2,beam:1}
 async function start(){
@@ -59,11 +61,11 @@ async function start(){
  }
  buttons.forEach((b,i)=>b.onclick=()=>look(i));look(1)
  for(const [name,items] of Object.entries(scenes)){
-    const group=document.createElement('optgroup');group.label=name
+    const group=document.createElement('optgroup');group.label=sceneNames[name]
     for(const [v,t] of items)group.append(new Option(t,v))
     $('motion').append(group)
  }
- suits.forEach((s,i)=>$('suit').add(new Option(String(i+1).padStart(2,'0')+'   /   '+s.title,String(i))))
+ suits.forEach((s,i)=>$('suit').add(new Option(String(i+1).padStart(2,'0')+'   /   '+suitNameKo(s.title),String(i))))
  const loc=hero.root.position
  const moving=()=>['run','sprint','stop','curve','side','back','takeoff'].includes(mode)
  function animate(index){
@@ -229,13 +231,13 @@ async function start(){
     const next=(n+suits.length)%suits.length
     if(next!==selected)previous=selected
     selected=next
-    $('otherSuit').textContent=suits[previous].title
-    $('compare').title='Pause and compare this frame with '+suits[previous].title+' [C]'
-    $('label').textContent=suits[selected].title;$('suit').value=String(selected)
-    $('index').textContent='Armor '+String(selected+1).padStart(2,'0')+' / '+suits.length
+    $('otherSuit').textContent=suitNameKo(suits[previous].title)
+    $('compare').title='현재 프레임을 고정해 비교:'+suitNameKo(suits[previous].title)+' [C]'
+    $('label').textContent=suitNameKo(suits[selected].title);$('suit').value=String(selected)
+    $('index').textContent='슈트 '+String(selected+1).padStart(2,'0')+' / '+suits.length
     jump(frame)
  }
- function pause(isPaused){playing=!isPaused;$('run').textContent=playing?'Pause':'Play'}
+ function pause(isPaused){playing=!isPaused;$('run').textContent=playing?'일시 정지':'재생'}
  function skip(dir){pause(true);jump(frame+dir)}
  function resize(){
     dirty=true
@@ -272,7 +274,7 @@ async function start(){
  }}
  canvas.onwheel=e=>{e.preventDefault();dirty=true;zoom=clamp(zoom*Math.exp(e.deltaY*.00082),.43,1.7)}
  $('vfx').onclick=()=>{
-   visuals=!visuals;$('vfx').textContent=visuals?'Effects on':'Effects off'
+   visuals=!visuals;$('vfx').textContent=visuals?'효과 켜짐':'효과 꺼짐'
    if(!visuals){front.clear();fxPreview.reset();fx.clear();fx.update(0,camera,0)}
    jump(frame)
  }

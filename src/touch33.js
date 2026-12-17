@@ -1,3 +1,5 @@
+import {touchLabelKo} from './ko-ui.js'
+
 // Touch uses the normal game actions. Only movement & camera are analog.
 // Each pointer owns a set of keys so the boost button and stick can overlap.
 const glyphs={
@@ -15,7 +17,8 @@ const glyphs={
 }
 function button([action,label,icon=label,id='']){
  const graphic=glyphs[icon]?'<path d="'+glyphs[icon]+'"/>':'<use href="#i-'+icon+'"/>'
- return '<button type="button" aria-label="'+label+'" data-touch="'+action+'" data-meter="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+graphic+'</svg><span>'+label+'</span></button>'
+ const text=touchLabelKo(label)
+ return '<button type="button" aria-label="'+text+'" data-touch="'+action+'" data-meter="'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+graphic+'</svg><span>'+text+'</span></button>'
 }
 const back=['@main','Back','x']
 const banks={
@@ -43,7 +46,7 @@ const banks={
 function interface33(){
  const panel=document.createElement('section')
  panel.id='touch33'
- panel.setAttribute('aria-label','Touch controls')
+ panel.setAttribute('aria-label','터치 조작')
  panel.innerHTML='<div id="stick33" hidden><i></i></div>'+button(['Pause','Pause'])+
    Object.entries(banks).map(([name,list])=>'<div data-bank="'+name+'">'+list.map(button).join('')+'</div>').join('')
  document.body.append(panel)
@@ -54,16 +57,16 @@ function touchHelp(enabled){
  const dialog=document.createElement('dialog')
  dialog.id='touchHelp33'
  dialog.setAttribute('aria-labelledby','touchTitle33')
- dialog.innerHTML='<form method="dialog"><button aria-label="Close" value="close"><svg><use href="#i-x"/></svg></button>'+
-   '<h2 id="touchTitle33">Touch controls</h2>'+
-   '<p><b>Move</b> Drag anywhere on the left. Push straight up past the ring and hold to launch from the tower. Ease off to stop boosting.</p>'+
-   '<p><b>Aim</b> Swipe on the right, or drag directly on an attack while firing. Hold Lift to take off. Hold Lower to land.</p>'+
-   '<p><b>Skills</b> Tap for eight powers. Keep Flame or Tether pressed. Back returns to your primary attacks.</p>'+
-   '<p><b>Moves</b> Steer sideways and tap Flip for a barrel roll. Tap Loop with enough altitude. Open Tactics for focus, dodges, grabs and travel.</p>'+
-   '<p><b>Meridian</b> Open Pause and tap Meridian to visit the skyport. Defend the flight deck or fly back to the city.</p>'+
-   '<p><b>Invasion</b> Destroy six relays. At 50% the core restores its shield. Break three new relays, then finish the core.</p>'+
-   '<p><b>Hangar &amp; pier</b> Drag to rotate your suit. Tap a suit in the hangar to select it. At a ride entrance, tap the prompt to board or leave.</p>'+
-   '<button value="manual">Flight manual &amp; practice <svg><use href="#i-chev"/></svg></button></form>'
+ dialog.innerHTML='<form method="dialog"><button aria-label="닫기" value="close"><svg><use href="#i-x"/></svg></button>'+
+   '<h2 id="touchTitle33">터치 조작</h2>'+
+   '<p><b>이동</b> 화면 왼쪽 아무 곳에서나 드래그하세요. 스틱을 원 밖으로 곧게 밀고 유지하면 타워에서 발사합니다. 조금 당기면 부스트가 꺼집니다.</p>'+
+   '<p><b>조준</b> 화면 오른쪽을 밀어 시점을 바꾸세요. 공격 버튼을 누른 채 끌어서 조준할 수도 있습니다. 상승을 길게 누르면 이륙하고 하강을 길게 누르면 착륙합니다.</p>'+
+   '<p><b>특수기</b> 버튼을 눌러 8가지 기술을 사용하세요. 화염이나 견인은 길게 누르세요. 뒤로 버튼을 누르면 기본 공격으로 돌아갑니다.</p>'+
+   '<p><b>기동</b> 옆으로 조종하며 회전을 눌러 배럴 롤을 하세요. 고도가 충분하면 루프를 시도하세요. 전술 메뉴에서 조준 고정, 회피, 들기, 이동을 할 수 있습니다.</p>'+
+   '<p><b>메리디언</b> 일시 정지 메뉴에서 메리디언을 눌러 공중 기지로 이동하세요. 비행 갑판을 방어하거나 도시로 돌아갈 수 있습니다.</p>'+
+   '<p><b>침공</b> 중계기 6개를 파괴하세요. 코어 체력이 50%가 되면 방벽이 복구됩니다. 새 중계기 3개를 부순 뒤 코어를 마무리하세요.</p>'+
+   '<p><b>격납고와 부두</b> 드래그하여 슈트를 돌리세요. 격납고에서 슈트를 눌러 선택합니다. 놀이기구 입구에서는 화면의 안내를 눌러 타거나 내립니다.</p>'+
+   '<button value="manual">비행 교본과 연습 <svg><use href="#i-chev"/></svg></button></form>'
  document.body.append(dialog)
  const help=document.getElementById('help')
  // Keep the existing practice menu available even in touch layout.

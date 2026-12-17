@@ -7,7 +7,7 @@ import {midway,boardwalk} from './midway25.js'
 
 const V=T.Vector3,origin=new V(-317,0,-1137),hub=new V(-151,0,-1178)
 const bounds=new T.Box3(new V(-410,-5,-1237),new V(-7,119,-1035))
-const rideNames={coaster:'Riptide',swings:'Skyspin',orbit:'Orbit',wheel:'Sundial'}
+const rideNames={coaster:'립타이드',swings:'스카이스핀',orbit:'오빗',wheel:'선다이얼'}
 const options=Object.keys(rideNames)
 const gates={coaster:[-317,-1066],wheel:[-151,-1151],swings:[-149,-1067.3],orbit:[-64,-1066.4]}
 export function makePier(scene){

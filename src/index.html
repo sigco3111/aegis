@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AEGIS</title><style>/*STYLE*/</style></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이지스 (AEGIS) 한국어판</title><style>/*STYLE*/</style></head>
 <body data-mode="boot">
 <canvas id="game"></canvas>
 <output id="meter19" hidden aria-live="off"></output>
@@ -34,114 +34,115 @@
  <header>
   <div class="brand"><svg aria-hidden="true"><use href="#i-wing"/></svg><span>AEGIS</span></div>
   <div class="tools">
-   <button id="settingsOpen" title="Settings [,]" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.8 1.8 1 2.7-.85 2 3.5-2.1 2v3.1l2.1 2-2 3.5-2.7-.85-1.8 1L14 22h-4l-.6-2.8-1.8-1-2.7.85-2-3.5 2.1-2v-3.1l-2.1-2 2-3.5 2.7.85 1.8-1Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
-   <button id="pauseSettings" class="paused" title="Settings [,]" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.8 1.8 1 2.7-.85 2 3.5-2.1 2v3.1l2.1 2-2 3.5-2.7-.85-1.8 1L14 22h-4l-.6-2.8-1.8-1-2.7.85-2-3.5 2.1-2v-3.1l-2.1-2 2-3.5 2.7.85 1.8-1Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
-   <button id="stats" title="Statistics" aria-label="Statistics" aria-haspopup="dialog" aria-controls="statistics"><svg aria-hidden="true"><use href="#i-stats"/></svg><span>Statistics</span></button>
-   <button id="lightMode" title="City light [N] · Auto selects sunset at the launch deck" aria-label="City light · Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 20h12M6 14a6 6 0 0 1 12 0M12 2v3M4 5l2 2M1 12l2 .4M20 5l-2 2m5 5-2 .4"/></svg><span>Auto</span></button>
-   <button type="button" id="weatherMode" title="Weather [O] · Auto" aria-label="Weather · Auto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16h11a4 4 0 0 0 .1-8 6.1 6.1 0 0 0-11.45 1A3.55 3.55 0 0 0 7 16Z"/><path d="m8 19-1 2m6-2-1 2m6-2-1 2"/></svg><span>Weather</span></button>
-   <button id="sound" title="Mute sound [M]" aria-label="Game sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
-   <section class="sl-component" data-kind="buttons-expand-toggle" data-active="false" aria-label="Fullscreen">
-    <button id="full" title="Fullscreen" class="motion-button" type="button" data-action aria-label="Enter fullscreen" aria-pressed="false">
-      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><path class="expand-corner corner-tl" d="M10 5H5v5"/><path class="expand-corner corner-tr" d="M14 5h5v5"/><path class="expand-corner corner-br" d="M19 14v5h-5"/><path class="expand-corner corner-bl" d="M10 19H5v-5"/></svg></span><span class="button-label" data-label>Enter fullscreen</span></span>
+   <button id="settingsOpen" title="설정 [,]" aria-label="설정" aria-haspopup="dialog" aria-controls="settings32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.8 1.8 1 2.7-.85 2 3.5-2.1 2v3.1l2.1 2-2 3.5-2.7-.85-1.8 1L14 22h-4l-.6-2.8-1.8-1-2.7.85-2-3.5 2.1-2v-3.1l-2.1-2 2-3.5 2.7.85 1.8-1Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+   <button id="pauseSettings" class="paused" title="설정 [,]" aria-label="설정" aria-haspopup="dialog" aria-controls="settings32"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.8 1.8 1 2.7-.85 2 3.5-2.1 2v3.1l2.1 2-2 3.5-2.7-.85-1.8 1L14 22h-4l-.6-2.8-1.8-1-2.7.85-2-3.5 2.1-2v-3.1l-2.1-2 2-3.5 2.7.85 1.8-1Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+   <button id="stats" title="통계" aria-label="통계" aria-haspopup="dialog" aria-controls="statistics"><svg aria-hidden="true"><use href="#i-stats"/></svg><span>통계</span></button>
+   <button id="lightMode" title="도시 조명 [N] · 자동 모드에서는 발사대에 석양이 비칩니다" aria-label="도시 조명 · 자동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 20h12M6 14a6 6 0 0 1 12 0M12 2v3M4 5l2 2M1 12l2 .4M20 5l-2 2m5 5-2 .4"/></svg><span>자동</span></button>
+   <button type="button" id="weatherMode" title="날씨 [O] · 자동" aria-label="날씨 · 자동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16h11a4 4 0 0 0 .1-8 6.1 6.1 0 0 0-11.45 1A3.55 3.55 0 0 0 7 16Z"/><path d="m8 19-1 2m6-2-1 2m6-2-1 2"/></svg><span>날씨</span></button>
+   <button id="sound" title="음소거 [M]" aria-label="게임 소리" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+   <section class="sl-component" data-kind="buttons-expand-toggle" data-active="false" aria-label="전체 화면">
+    <button id="full" title="전체 화면" class="motion-button" type="button" data-action aria-label="전체 화면 켜기" aria-pressed="false">
+      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><path class="expand-corner corner-tl" d="M10 5H5v5"/><path class="expand-corner corner-tr" d="M14 5h5v5"/><path class="expand-corner corner-br" d="M19 14v5h-5"/><path class="expand-corner corner-bl" d="M10 19H5v-5"/></svg></span><span class="button-label" data-label>전체 화면 켜기</span></span>
     </button>
-    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">Display is compact.</p>
+    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">일반 화면입니다.</p>
   </section>
   </div>
  </header>
  <section class="intro">
-  <h1 aria-label="AEGIS"><!--WORDMARK--></h1>
+  <h1 aria-label="이지스 (AEGIS)"><!--WORDMARK--></h1>
   <dl class="stats">
-   <div><dt>Top speed</dt><dd><b id="boostStat"></b> km/h</dd></div>
-   <div><dt>Impact</dt><dd><b id="forceStat"></b> ×</dd></div>
-   <div><dt>Full boost</dt><dd><b id="timeStat"></b> s</dd></div>
+   <div><dt>최고 속도</dt><dd><b id="boostStat"></b> km/h</dd></div>
+   <div><dt>충격력</dt><dd><b id="forceStat"></b> ×</dd></div>
+   <div><dt>부스트 지속 시간</dt><dd><b id="timeStat"></b> 초</dd></div>
    <div id="driveInfo" hidden><dt></dt><dd></dd></div>
   </dl>
-  <h2 class="paused">Paused</h2>
+  <h2 class="paused">일시 정지</h2>
   <div class="actions">
-   <button id="start" disabled><span>Starting systems</span><small>Explore the city</small><i><svg aria-hidden="true"><use href="#i-flight"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="patrol"><span>City patrol</span><small>Fight street gangs</small><i><svg aria-hidden="true"><use href="#i-badge"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="invasion"><span>Invasion</span><small>Close the rift</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 20a9.5 9.5 0 1 1 10 0M5 12a7 7 0 1 1 14 0M12 9v13m-4-7 4-6 4 6"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="course"><span>Gate run</span><small>Race the clock</small><i><svg aria-hidden="true"><use href="#i-gate"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="pier"><span>Northstar Pier</span><small>Explore the rides</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="2"/><path d="M12 2v6m-7 6 5-3m4-2 5-3M5 6l5 3m4 2 5 3M6 22l6-10 6 10M5 22h14"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="meridian" class="paused"><span>Meridian</span><small>Visit the skyport</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m7 7 10 10M7 17 17 7M12 4l3 8-3 8-3-8z"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="restart" class="paused"><span>Restore city</span><small>Rebuild and restart</small><i><svg aria-hidden="true"><use href="#i-restore"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-   <button id="hangar" class="paused"><span>Main menu</span><small>Change your armor</small><i><svg aria-hidden="true"><use href="#i-home"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="start" disabled><span>시스템 가동 중</span><small>도시를 둘러보세요</small><i><svg aria-hidden="true"><use href="#i-flight"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="patrol"><span>도시 순찰</span><small>거리 조직을 소탕하세요</small><i><svg aria-hidden="true"><use href="#i-badge"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="invasion"><span>침공</span><small>균열을 닫으세요</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 20a9.5 9.5 0 1 1 10 0M5 12a7 7 0 1 1 14 0M12 9v13m-4-7 4-6 4 6"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="course"><span>게이트 레이스</span><small>기록에 도전하세요</small><i><svg aria-hidden="true"><use href="#i-gate"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="pier"><span>노스스타 부두</span><small>놀이기구를 타 보세요</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="10" r="8"/><circle cx="12" cy="10" r="2"/><path d="M12 2v6m-7 6 5-3m4-2 5-3M5 6l5 3m4 2 5 3M6 22l6-10 6 10M5 22h14"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="meridian" class="paused"><span>메리디언</span><small>공중 기지로 이동</small><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m7 7 10 10M7 17 17 7M12 4l3 8-3 8-3-8z"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="restart" class="paused"><span>도시 복구</span><small>도시를 복구하고 재시작</small><i><svg aria-hidden="true"><use href="#i-restore"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <button id="hangar" class="paused"><span>메인 메뉴</span><small>슈트 교체</small><i><svg aria-hidden="true"><use href="#i-home"/></svg></i><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
   </div>
-   <section id="hangarSwitch" class="sl-component" data-kind="buttons-view-switch" data-active="false" aria-label="Hangar view">
-    <button id="gallery" title="Hangar [G]" class="motion-button" type="button" data-action aria-label="Hangar" aria-pressed="false">
-      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><g class="view-grid"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></g><g class="view-list"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></g></svg></span><span class="button-label" data-label>Hangar</span><kbd>G</kbd></span>
+   <section id="hangarSwitch" class="sl-component" data-kind="buttons-view-switch" data-active="false" aria-label="격납고 보기">
+    <button id="gallery" title="격납고 [G]" class="motion-button" type="button" data-action aria-label="격납고" aria-pressed="false">
+      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><g class="view-grid"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></g><g class="view-list"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="18" r="1"/></g></svg></span><span class="button-label" data-label>격납고</span><kbd>G</kbd></span>
     </button>
-    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">Grid view is active.</p>
+    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">목록 보기가 켜져 있습니다.</p>
   </section>
  </section>
- <div id="inspect" aria-label="Drag to rotate. Double-click to inspect."></div>
- <section class="picker" aria-label="Equipped armor">
-  <button id="prev" title="Previous armor" aria-label="Previous armor"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+ <div id="inspect" aria-label="드래그하여 회전하세요. 두 번 클릭하면 자세히 볼 수 있습니다."></div>
+ <section class="picker" aria-label="장착한 슈트">
+  <button id="prev" title="이전 슈트" aria-label="이전 슈트"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
   <div aria-live="polite">
    <div id="suitLabel">01 / 25</div>
-   <strong id="suitName">Titan</strong>
-   <div id="spec">Balanced</div>
+   <strong id="suitName">타이탄</strong>
+   <div id="spec">균형형</div>
   </div>
-  <button id="next" title="Next armor" aria-label="Next armor"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+  <button id="next" title="다음 슈트" aria-label="다음 슈트"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
  </section>
  <div class="foot">
-  <button id="help" aria-haspopup="dialog" aria-controls="guide" title="Open flight manual [H]"><kbd>H</kbd> Controls &amp; tricks <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19h7c6 0 9-10 4-10s-4 10 5 10h2M3 6h11l-2.8-3M14 6l-3 3"/></svg></button>
-  <div class="inspectTools"><button id="assemble" title="Replay suit assembly [Y]" aria-label="Suit up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 12 2l7 3v9l-3 6-4 2-4-2-3-6zM5 10l5 2m4 0 5-2M9 20l1-4h4l1 4"/></svg><span>Suit up</span></button>
-  <button id="zoom" aria-label="Inspect suit"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span>Inspect suit</span></button></div>
-  <button id="equipArmor" type="button">Equip suit <kbd>Enter</kbd></button>
+  <button id="help" aria-haspopup="dialog" aria-controls="guide" title="비행 교본 열기 [H]"><kbd>H</kbd> 조작 및 기동 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19h7c6 0 9-10 4-10s-4 10 5 10h2M3 6h11l-2.8-3M14 6l-3 3"/></svg></button>
+  <div class="inspectTools"><button id="assemble" title="슈트 조립 다시 보기 [Y]" aria-label="슈트 조립"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 12 2l7 3v9l-3 6-4 2-4-2-3-6zM5 10l5 2m4 0 5-2M9 20l1-4h4l1 4"/></svg><span>슈트 조립</span></button>
+  <button id="zoom" aria-label="슈트 살펴보기"><svg aria-hidden="true"><use href="#i-zoom"/></svg><span>슈트 살펴보기</span></button></div>
+  <button id="equipArmor" type="button">슈트 장착 <kbd>Enter</kbd></button>
  </div>
+ <div class="ko-credit" aria-label="원작 크레딧"><a href="https://github.com/Mnilax/aegis" target="_blank" rel="noopener noreferrer">AEGIS</a> by <a href="https://x.com/mnilax" target="_blank" rel="noopener noreferrer">Mnilax</a> · 비공식 한국어판</div>
 </main>
-<div id="ride" hidden><span id="rideChoice" hidden><kbd>Y</kbd> Next ride</span><kbd>Enter</kbd><span></span></div>
+<div id="ride" hidden><span id="rideChoice" hidden><kbd>Y</kbd> 다음 놀이기구</span><kbd>Enter</kbd><span></span></div>
 <div id="hud">
  <div class="suitinfo"><svg aria-hidden="true"><use href="#i-wing"/></svg><span id="suitHud"></span><small id="stance"></small></div>
  <div id="race"></div><div id="marker"></div>
  <div id="reticle"><i></i></div>
  <div id="bottom">
   <div class="meters">
-   <div class="vital"><div>Armor <span id="hpText">100</span></div><div class="track"><div id="health"></div></div></div>
+   <div class="vital"><div>장갑 <span id="hpText">100</span></div><div class="track"><div id="health"></div></div></div>
    <div class="velocity"><b id="km">0</b> <small>KM/H</small><span class="divider"></span><b id="alt">5</b> <small>M</small></div>
    <div class="track"><div id="charge"></div></div>
   </div>
   <div class="equip">
-   <div id="pulse" aria-label="Palm pulse"><svg aria-hidden="true"><use href="#i-pulse"/></svg><span>LMB</span></div>
-   <div id="laser" aria-label="Twin beams"><svg aria-hidden="true"><use href="#i-lasers"/></svg><span>RMB</span></div>
-   <div id="coreSkill" aria-label="Chest beam"><svg aria-hidden="true"><use href="#i-core"/></svg><span>1</span></div>
-   <div id="swarmSkill" aria-label="Shoulder salvo"><svg aria-hidden="true"><use href="#i-swarm"/></svg><span>2</span></div>
-   <div id="burnSkill" aria-label="Fire jets"><svg aria-hidden="true"><use href="#i-fire"/></svg><span>3</span></div>
-   <div id="sweepSkill" aria-label="Solar sweep"><svg aria-hidden="true"><use href="#i-sweep"/></svg><span>4</span></div>
-   <div id="fieldSkill" aria-label="Aegis field"><svg aria-hidden="true"><use href="#i-field"/></svg><span>5</span></div>
-   <div id="tetherSkill" aria-label="Flux tether"><svg aria-hidden="true"><use href="#i-tether"/></svg><span>6</span></div>
-   <div id="burst" aria-label="Shock wave"><svg aria-hidden="true"><use href="#i-shock"/></svg><span>Q</span></div>
-   <div id="rift" aria-label="Fracture"><svg aria-hidden="true"><use href="#i-fracture"/></svg><span>X</span></div>
+   <div id="pulse" aria-label="손바닥 펄스"><svg aria-hidden="true"><use href="#i-pulse"/></svg><span>LMB</span></div>
+   <div id="laser" aria-label="쌍열 빔"><svg aria-hidden="true"><use href="#i-lasers"/></svg><span>RMB</span></div>
+   <div id="coreSkill" aria-label="흉부 빔"><svg aria-hidden="true"><use href="#i-core"/></svg><span>1</span></div>
+   <div id="swarmSkill" aria-label="어깨 일제사격"><svg aria-hidden="true"><use href="#i-swarm"/></svg><span>2</span></div>
+   <div id="burnSkill" aria-label="화염 분사"><svg aria-hidden="true"><use href="#i-fire"/></svg><span>3</span></div>
+   <div id="sweepSkill" aria-label="태양 휩쓸기"><svg aria-hidden="true"><use href="#i-sweep"/></svg><span>4</span></div>
+   <div id="fieldSkill" aria-label="이지스 방벽"><svg aria-hidden="true"><use href="#i-field"/></svg><span>5</span></div>
+   <div id="tetherSkill" aria-label="플럭스 견인줄"><svg aria-hidden="true"><use href="#i-tether"/></svg><span>6</span></div>
+   <div id="burst" aria-label="충격파"><svg aria-hidden="true"><use href="#i-shock"/></svg><span>Q</span></div>
+   <div id="rift" aria-label="지면 파쇄"><svg aria-hidden="true"><use href="#i-fracture"/></svg><span>X</span></div>
   </div>
  </div>
  <aside id="coach" hidden role="status"></aside>
  <div id="hints">
-   <div><span>Space</span> Lift <span>Shift</span> Boost <span>U</span> Loop <span>V</span> Flip <span>H</span> Controls &amp; tricks</div>
-   <div><span>J</span> Strike <span>K</span> Guard <span>L</span> Dodge <span>Tab</span> Focus <span>H</span> Controls &amp; tricks</div>
+   <div><span>Space</span> 상승 <span>Shift</span> 부스트 <span>U</span> 루프 <span>V</span> 공중제비 <span>H</span> 조작 및 기동</div>
+   <div><span>J</span> 타격 <span>K</span> 방어 <span>L</span> 회피 <span>Tab</span> 표적 고정 <span>H</span> 조작 및 기동</div>
   </div>
  <div id="status" role="status"></div>
 </div>
 <section id="ko" role="dialog" aria-modal="true" aria-labelledby="koTitle">
- <div><h2 id="koTitle">Armor offline</h2><p>Press <kbd>R</kbd> to restart the encounter.</p>
- <div class="actions"><button id="retry"><span>Retry patrol</span><svg aria-hidden="true"><use href="#i-restore"/></svg><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
+ <div><h2 id="koTitle">슈트 작동 정지</h2><p><kbd>R</kbd> 키를 눌러 전투를 다시 시작하세요.</p>
+ <div class="actions"><button id="retry"><span>순찰 재시도</span><svg aria-hidden="true"><use href="#i-restore"/></svg><svg aria-hidden="true"><use href="#i-chev"/></svg></button></div>
  </div>
 </section>
 <dialog id="guide" hidden aria-labelledby="helpTitle">
  <div class="sheet">
   <div class="manualBar">
-   <h2 id="helpTitle">Flight manual</h2>
-   <div role="tablist" aria-label="Manual sections" class="gn-toolbar gn-tabbar" id="manualTabs">
-   <button type="button" class="gn-button" role="tab" id="manualTab0" aria-controls="manualPage">Tricks</button>
-   <button type="button" class="gn-button" role="tab" id="manualTab1" aria-controls="manualPage">Flight</button>
-   <button type="button" class="gn-button" role="tab" id="manualTab2" aria-controls="manualPage">Combat</button>
-   <button type="button" class="gn-button" role="tab" id="manualTab3" aria-controls="manualPage">System</button>
+   <h2 id="helpTitle">비행 교본</h2>
+   <div role="tablist" aria-label="교본 항목" class="gn-toolbar gn-tabbar" id="manualTabs">
+   <button type="button" class="gn-button" role="tab" id="manualTab0" aria-controls="manualPage">특수 기동</button>
+   <button type="button" class="gn-button" role="tab" id="manualTab1" aria-controls="manualPage">비행</button>
+   <button type="button" class="gn-button" role="tab" id="manualTab2" aria-controls="manualPage">전투</button>
+   <button type="button" class="gn-button" role="tab" id="manualTab3" aria-controls="manualPage">시스템</button>
    </div>
-   <button id="dismiss" aria-label="Close controls"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+   <button id="dismiss" aria-label="교본 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div role="tabpanel" id="manualPage">
    <div id="stuntDeck">
-    <div id="trickList" role="tablist" aria-label="Flight tricks" aria-orientation="vertical"></div>
+    <div id="trickList" role="tablist" aria-label="비행 기동" aria-orientation="vertical"></div>
     <div id="trickDetail" role="tabpanel">
      <div id="plot" aria-hidden="true"></div>
      <div class="moveCopy">
@@ -151,13 +152,13 @@
       <p id="tip"></p>
      </div>
      <div class="lessonButtons">
-      <section class="sl-component" data-kind="buttons-pin-toggle" data-active="false" aria-label="Flight tip">
-    <button id="pinMove" class="motion-button" type="button" data-action aria-label="Pin to HUD" aria-pressed="false">
-      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><g class="pin-glyph"><path class="pin-head" d="M8.5 3.5h7l-.9 4.4 3.2 3.2v1.7H6.2v-1.7l3.2-3.2Z"/><path class="pin-needle" d="M12 12.8V21"/></g></svg></span><span class="button-label" data-label>Pin to HUD</span></span>
+      <section class="sl-component" data-kind="buttons-pin-toggle" data-active="false" aria-label="비행 팁">
+    <button id="pinMove" class="motion-button" type="button" data-action aria-label="HUD에 고정" aria-pressed="false">
+      <span class="button-surface" aria-hidden="true"><span class="button-icon"><svg viewBox="0 0 24 24" focusable="false"><g class="pin-glyph"><path class="pin-head" d="M8.5 3.5h7l-.9 4.4 3.2 3.2v1.7H6.2v-1.7l3.2-3.2Z"/><path class="pin-needle" d="M12 12.8V21"/></g></svg></span><span class="button-label" data-label>HUD에 고정</span></span>
     </button>
-    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">Item is not pinned.</p>
+    <p class="component-status" hidden data-status role="status" aria-live="polite" aria-atomic="true">팁이 고정되어 있지 않습니다.</p>
   </section>
-      <button id="practice">Practice <svg aria-hidden="true"><use href="#i-flight"/></svg></button>
+      <button id="practice">연습 <svg aria-hidden="true"><use href="#i-flight"/></svg></button>
      </div>
     </div>
    </div>
@@ -168,44 +169,44 @@
 <dialog id="settings32" aria-labelledby="s-title"></dialog>
 <dialog id="statistics" aria-labelledby="statsTitle">
  <div class="logTop">
-  <h2 id="statsTitle">Statistics</h2>
-  <div class="logScope" role="group" aria-label="Statistics period">
-   <button id="statsSession" aria-pressed="true">This session</button>
-   <button id="statsTotal" aria-pressed="false">All time</button>
+  <h2 id="statsTitle">통계</h2>
+  <div class="logScope" role="group" aria-label="통계 기간">
+   <button id="statsSession" aria-pressed="true">이번 플레이</button>
+   <button id="statsTotal" aria-pressed="false">전체 기록</button>
   </div>
-  <button id="statsClose" aria-label="Close statistics" autofocus><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button id="statsClose" aria-label="통계 닫기" autofocus><svg aria-hidden="true"><use href="#i-x"/></svg></button>
  </div>
  <div class="logDistances">
-  <div><h3><svg aria-hidden="true"><use href="#i-flight"/></svg>Flight distance</h3><strong data-metric="flight">0.000</strong> km</div>
-  <div><h3><svg aria-hidden="true"><use href="#i-run"/></svg>Running distance</h3><strong data-metric="run">0.000</strong> km</div>
+  <div><h3><svg aria-hidden="true"><use href="#i-flight"/></svg>비행 거리</h3><strong data-metric="flight">0.000</strong> km</div>
+  <div><h3><svg aria-hidden="true"><use href="#i-run"/></svg>달린 거리</h3><strong data-metric="run">0.000</strong> km</div>
  </div>
  <div id="distanceSplit" class="empty" aria-hidden="true"></div>
  <div class="logDetails">
-  <section><h3>Pilot</h3>
+  <section><h3>조종사</h3>
    <dl>
-    <div><dt>Top flight speed</dt><dd><b data-metric="speed">0</b> km/h</dd></div>
-    <div><dt>Peak altitude</dt><dd><b data-metric="altitude">0</b> m</dd></div>
-    <div><dt>Longest flight</dt><dd><b data-metric="longest">0.000</b> km</dd></div>
-    <div><dt>Time played</dt><dd><b data-metric="time">00:00:00</b></dd></div>
+    <div><dt>최고 비행 속도</dt><dd><b data-metric="speed">0</b> km/h</dd></div>
+    <div><dt>최고 고도</dt><dd><b data-metric="altitude">0</b> m</dd></div>
+    <div><dt>최장 비행 거리</dt><dd><b data-metric="longest">0.000</b> km</dd></div>
+    <div><dt>플레이 시간</dt><dd><b data-metric="time">00:00:00</b></dd></div>
    </dl>
   </section>
-  <section><h3>City damage</h3>
+  <section><h3>도시 피해</h3>
    <dl>
-    <div><dt>Damaged area</dt><dd><b data-metric="area">0</b> m²</dd></div>
-    <div><dt>Structural collapses</dt><dd><b data-metric="collapses">0</b></dd></div>
-    <div><dt>Cars damaged</dt><dd><b data-metric="cars">0</b></dd></div>
-    <div><dt>Streetlights down</dt><dd><b data-metric="lights">0</b></dd></div>
+    <div><dt>피해 면적</dt><dd><b data-metric="area">0</b> m²</dd></div>
+    <div><dt>붕괴한 구조물</dt><dd><b data-metric="collapses">0</b></dd></div>
+    <div><dt>파손된 차량</dt><dd><b data-metric="cars">0</b></dd></div>
+    <div><dt>쓰러진 가로등</dt><dd><b data-metric="lights">0</b></dd></div>
    </dl>
   </section>
-  <section class="logPatrol"><h3>Patrol</h3>
+  <section class="logPatrol"><h3>순찰</h3>
    <dl>
-    <div><dt>Enemies defeated</dt><dd><b data-metric="defeats">0</b></dd></div>
-    <div><dt>Incidents resolved</dt><dd><b data-metric="incidents">0</b></dd></div>
+    <div><dt>격퇴한 적</dt><dd><b data-metric="defeats">0</b></dd></div>
+    <div><dt>해결한 사건</dt><dd><b data-metric="incidents">0</b></dd></div>
    </dl>
   </section>
  </div>
  <div id="milestones"></div>
- <div class="logNote"><span>Area includes damaged bridge decks and estimated floor space lost.</span><span id="statsStorage"></span></div>
+ <div class="logNote"><span>피해 면적에는 파손된 교량 상판과 손실된 것으로 추정한 건물 바닥 면적이 포함됩니다.</span><span id="statsStorage"></span></div>
 </dialog>
 <div id="error" hidden></div>
 <script id="sky" type="text/plain">SKY_TEXTURE</script>

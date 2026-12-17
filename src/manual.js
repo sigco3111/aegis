@@ -1,5 +1,7 @@
 import {mountPin,tabs} from './sl/controls.js'
 import {diagram} from './maneuvers.js'
+import {tricksKo, chaptersKo} from './ko-manual.js'
+import {suitNameKo} from './ko-ui.js'
 
 // Match the actual active move, never raw keyboard events. A blocked move
 // (altitude, busy pilot, cooldown) must not trigger practice feedback.
@@ -43,12 +45,13 @@ export function makeManual({mode,pause,play,click,alive}){
    coach.classList.remove('lit')
    coach.textContent=''
    if(index>=0){
-     coach.innerHTML='<strong>'+moves[index][1]+'</strong><span></span><small><kbd>H</kbd> Manual</small>'
+     coach.innerHTML='<strong>'+tricksKo[index][0]+'</strong><span></span><small><kbd>H</kbd> 교본</small>'
    }
  }
  function update(dt,move,air,onFoot){
    if(pinned<0)return
-   const [id,title,,where,,,hint,match=title]=moves[pinned]
+   const [id,title,,where,,,,match=title]=moves[pinned]
+   const [titleKo,,,,hint]=tricksKo[pinned]
    const needFoot=id==='vault'&&!onFoot
    const needLift=!air&&where!=='Ground or air'&&id!=='vault'
    if(move===match&&move!==lastMove){
@@ -60,16 +63,17 @@ export function makeManual({mode,pause,play,click,alive}){
      pulse=Math.max(0,pulse-dt)
      if(!pulse)coach.classList.remove('lit')
    }
-   const next=pulse?'✓ '+title+' started':needFoot?'Hold C to land. Then hold S and tap V.':needLift?'Tap Space to lift off. '+hint:hint
+   const next=pulse?'✓ '+titleKo+' 시작':needFoot?'C를 길게 눌러 착륙하세요. 그런 다음 S를 누른 채 V를 누르세요.':needLift?'Space로 이륙하세요. '+hint:hint
    if(message!==next){coach.querySelector('span').textContent=next;message=next}
  }
- list.innerHTML=moves.map(([,title,code],i)=>'<button role="tab" id="trick'+i+'" aria-controls="trickDetail"><b>'+title+'</b><span>'+keys(code)+'</span></button>').join('')
+ list.innerHTML=moves.map(([, ,code],i)=>'<button role="tab" id="trick'+i+'" aria-controls="trickDetail"><b>'+tricksKo[i][0]+'</b><span>'+keys(code)+'</span></button>').join('')
  const group=tabs(list,i=>{choose(i);click()},true)
  const top=tabs(by('manualTabs'),i=>{show(i);click()})
  function choose(i){
    selected=i
    group.paint(i)
-   const [id,title,,where,method,tip]=moves[i]
+   const [id]=moves[i]
+   const [title,where,method,tip]=tricksKo[i]
    by('trickDetail').setAttribute('aria-labelledby','trick'+i)
    by('plot').innerHTML=diagram(id)
    by('moveTitle').textContent=title
@@ -85,8 +89,8 @@ export function makeManual({mode,pause,play,click,alive}){
    ref.hidden=i===0
    if(!i){choose(selected);return}
    by('plot').replaceChildren()
-   ref.innerHTML=pages[i].map(([label,...rows])=>'<section><h3>'+label+'</h3>'+rows.map(([code,text])=>'<div><kbd>'+code+'</kbd><span>'+text+'</span></div>').join('')+'</section>').join('')
-   if(i===3)ref.insertAdjacentHTML('beforeend','<section class="projectCredits"><h3>Credits</h3><span>AEGIS by Mnilax &nbsp; <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">github.com/Mnilax/aegis</a> &nbsp; <a href="https://x.com/mnilax" rel="noopener noreferrer" target="_blank">x.com/mnilax</a></span></section>')
+   ref.innerHTML=pages[i].map(([, ...rows],j)=>'<section><h3>'+chaptersKo[i][j][0]+'</h3>'+rows.map(([code],k)=>'<div><kbd>'+(i===3&&j===2?suitNameKo(code):code==='Drag'?'드래그':code==='Release'?'입력 놓기':code)+'</kbd><span>'+chaptersKo[i][j][k+1]+'</span></div>').join('')+'</section>').join('')
+   if(i===3)ref.insertAdjacentHTML('beforeend','<section class="projectCredits"><h3>크레딧</h3><span>AEGIS by Mnilax &nbsp; <a href="https://github.com/Mnilax/aegis" rel="noopener noreferrer" target="_blank">github.com/Mnilax/aegis</a> &nbsp; <a href="https://x.com/mnilax" rel="noopener noreferrer" target="_blank">x.com/mnilax</a></span></section>')
    ref.scrollTop=0
  }
  function hide(){
@@ -108,7 +112,7 @@ export function makeManual({mode,pause,play,click,alive}){
    dialog.hidden=false
    dialog.showModal()
    by('practice').disabled=!alive()
-   by('practice').title=mode()==='home'?'Pin this move and practice at street level':'Pin this move and resume here'
+   by('practice').title=mode()==='home'?'이 동작을 고정하고 지상에서 연습합니다':'이 동작을 고정하고 여기서 계속합니다'
    show(0)
    by('manualTab0').focus({preventScroll:true})
    dialog.querySelector('.sheet').scrollTop=0

@@ -443,7 +443,7 @@ function interfaceLayer(){
  function write(el,text){if(el.textContent!==text)el.textContent=text}
  function status(wave,kills,title,detail,complete){
   panel.hidden=false;panel.classList.toggle('secure',complete)
-  write(panel.children[0],'Patrol '+pad(wave)+'   /   '+pad(kills)+' KO')
+  write(panel.children[0],'순찰 '+pad(wave)+'   /   '+pad(kills)+' 격퇴')
   write(panel.children[1],title);write(panel.children[2],detail)
  }
  function marker(rig){
@@ -485,7 +485,7 @@ function interfaceLayer(){
    reserved.push({x:tx,y:ty})
    el.style.transform='translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) translate(-50%,-100%)'
    const warning=state==='charge'?'Pulse':e.kind==='smash'?'Slam':'Strike'
-   write(label,tracker?Math.round(dist)+' m':danger?warning:state==='stun'&&duration>.65?'Stunned':rig.leader?'Warden':rig.jet?'Wing':rig.elite?'Enforcer':'')
+   write(label,tracker?Math.round(dist)+' m':danger?warning:state==='stun'&&duration>.65?'기절':rig.leader?'워든':rig.jet?'비행병':rig.elite?'집행자':'')
    bar.style.transform='scaleX('+clip(danger?age/duration:e.hp/e.maxHP).toFixed(3)+')'
   }
   return {move,hide:()=>el.hidden=true}
@@ -601,7 +601,7 @@ export function makeIncidents({scene,camera,fx,land,trace,sound,notify,hurt,alar
   }
   animate(e,clock,.016)
  }
- const names={sweep:'Street ambush',hold:'Protect the relay',hunt:'Stop the Warden',sky:'Sky intercept',siege:'Heavy hitters'}
+ const names={sweep:'거리 매복',hold:'중계기 보호',hunt:'워든을 막으세요',sky:'공중 요격',siege:'중무장 부대'}
  function dispatch(pos,yaw,first=false){
   renew()
   const above=pos.y-floor(pos)>5||floor(pos)<=-4.9
@@ -630,7 +630,7 @@ export function makeIncidents({scene,camera,fx,land,trace,sound,notify,hurt,alar
   })
   if(!enemies.length){
    // A narrow alley or a floor with no street access. Re-scan after leaving it.
-   wave--;event='';call.visible=false;countdown=1.5;title='Searching';return
+   wave--;event='';call.visible=false;countdown=1.5;title='탐색 중';return
   }
   if(event==='hunt'&&!enemies.some(e=>e.rig.leader)){event='sweep';title=names[event]}
   alarm?.(pos,32);alarm?.(enemies[0].p,28)
@@ -644,7 +644,7 @@ export function makeIncidents({scene,camera,fx,land,trace,sound,notify,hurt,alar
   if(countdown>0)return
   won=success
   if(success)clears++
-  title=success?'Sector secure':event==='hold'&&relayHP<=0?'Relay lost':'Contact lost'
+  title=success?'구역 확보':event==='hold'&&relayHP<=0?'중계기 상실':'표적 상실'
   countdown=success?5:3.3
   notify?.(title,1.8)
   for(const s of pulses)s.orb.visible=s.tail.visible=false
@@ -973,7 +973,7 @@ export function makeIncidents({scene,camera,fx,land,trace,sound,notify,hurt,alar
    for(const e of enemies)if(e.used)advanceEnemy(e,dt)
    countdown=max(.001,countdown-dt)
    if(countdown<.002&&slow>.3)dispatch(pos,yaw)
-   else hud.status(wave,kills,title,slow>.3?'Next signal   '+Math.ceil(countdown)+'s':'Scanning district',won)
+   else hud.status(wave,kills,title,slow>.3?'다음 신호 '+Math.ceil(countdown)+'s':'구역을 수색 중',won)
    return
   }
   quota=enemies.filter(e=>e.hp>0&&['draw','charge','strike'].includes(e.state)).length
@@ -994,7 +994,7 @@ export function makeIncidents({scene,camera,fx,land,trace,sound,notify,hurt,alar
    const distance=min(...alive.map(e=>e.p.distanceTo(hero)))
    away=distance>139?away+dt:0
    if(away>2.82){resolve(false);return}
-   const status=away>.14?'Return to contact':event==='hold'?'Relay   '+relayHP+'%':event==='hunt'?'Elite target':'Hostiles   '+pad(alive.length)
+   const status=away>.14?'교전 구역으로 복귀하세요':event==='hold'?'중계기 '+relayHP+'%':event==='hunt'?'정예 표적':'남은 적 '+pad(alive.length)
    hud.status(wave,kills,title,status+'   /   '+Math.round(distance)+' m',false)
   }
  }

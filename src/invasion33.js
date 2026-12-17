@@ -12,9 +12,9 @@ const clamp=MathUtils.clamp
 const up=new V(0,1,0),portal=new V(-62,PORTAL_Y,0)
 // Surveyed on the city collision mesh. Elevated sites sit on destructible supports.
 const sites=[
- [224,82,61,'Quay'],[-248,234,78,'Gardens'],[364,560,55,'Highrise',126.89],
- [-416,0,72,'West bridge',15],[-208,-612,86,'North avenue'],[248,-442,70,'Commons'],
- [-62,0,124,'Core']
+ [224,82,61,'선착장'],[-248,234,78,'정원'],[364,560,55,'고층 지구',126.89],
+ [-416,0,72,'서쪽 교량',15],[-208,-612,86,'북쪽 대로'],[248,-442,70,'광장'],
+ [-62,0,124,'코어']
 ]
 const roster={
  spear:{hp:30,r:.74,h:2.65,range:4,delay:1.75,impact:8,wind:.84},

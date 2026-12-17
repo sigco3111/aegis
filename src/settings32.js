@@ -17,14 +17,14 @@ const fresh=()=>({
  controls:{sensitivity:1,deadzone:.16,invertY:false,enabled:true}
 })
 const by=id=>document.getElementById(id)
-const audioRows=[['master','Master volume','All in-game audio'],['ambience','Ambience','Wind, water and rides'],['flight','Flight','Turbines, boost and tricks'],['effects','Effects','Attacks, debris and impacts'],['ui','Interface','Menus and suit assembly']]
-const cap=s=>s[0].toUpperCase()+s.slice(1)
+const audioRows=[['master','전체 음량','모든 게임 소리'],['ambience','환경음','바람, 물, 놀이기구'],['flight','비행음','터빈, 부스트, 특수 기동'],['effects','효과음','공격, 파편, 충돌'],['ui','인터페이스','메뉴와 슈트 조립']]
+const cap=s=>({low:'낮음',medium:'보통',high:'높음',ultra:'매우 높음'})[s]
 const selectOptions={
  resolution:[[100,'100%'],[90,'90%'],[75,'75%'],[60,'60%'],[50,'50%']],
- shadows:[[3,'Ultra'],[2,'High'],[1,'Low'],[0,'Off']],
- aa:[[4,'4× MSAA'],[2,'2× MSAA'],[0,'Off']],
- reflections:[[2,'Full'],[1,'Reduced'],[0,'Sky only']],
- clouds:[[2,'Full'],[1,'Reduced'],[0,'Off']]
+ shadows:[[3,'매우 높음'],[2,'높음'],[1,'낮음'],[0,'끄기']],
+ aa:[[4,'4× MSAA'],[2,'2× MSAA'],[0,'끄기']],
+ reflections:[[2,'전체'],[1,'간소화'],[0,'하늘만']],
+ clouds:[[2,'전체'],[1,'간소화'],[0,'끄기']]
 }
 export function readOptions(){
  const s=fresh()
@@ -49,7 +49,7 @@ const ico=id=>'<svg aria-hidden="true"><use href="#i-'+id+'"/></svg>'
 const check=(id,title,sub='')=>'<label class="s-row"><span>'+title+(sub?'<small>'+sub+'</small>':'')+'</span><input id="opt-'+id+'" type="checkbox" role="switch"></label>'
 const range=(id,title,sub,min=0,max=100,step=1)=>'<label class="s-row s-track"><span>'+title+'<small>'+sub+'</small></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" id="opt-'+id+'"><output for="opt-'+id+'"></output></label>'
 const select=(id,title)=>'<label class="s-row"><span>'+title+'</span><select id="opt-'+id+'">'+selectOptions[id].map(([n,txt])=>'<option value="'+n+'">'+txt+'</option>').join('')+'</select></label>'
-const tabs={video:'Graphics',audio:'Audio',controls:'Controller'}
+const tabs={video:'그래픽',audio:'소리',controls:'컨트롤러'}
 const icons={video:'M3 4h18v13H3zM8 21h8M12 17v4M7 13l3-3 2 2 5-5',audio:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14',controls:'M7 6h10c3 0 4 4 5 10 0 4-3 4-5 1l-2-2H9l-2 2c-2 3-5 3-5-1C3 10 4 6 7 6zM6 11h4m-2-2v4m7-1h.1m2-2h.1'}
 export function makeOptions({model,sound,graphics,muted,meter,before}){
  const dlg=by('settings32')
@@ -58,40 +58,40 @@ export function makeOptions({model,sound,graphics,muted,meter,before}){
  const choose=p=>{if(levels.includes(p)){Object.assign(video(),defaults(p));sync();applyVideo();persist()}}
  dlg.innerHTML=`
  <div class="s-shell">
-  <div class="s-top"><div>${ico('wing')}<h2 id="s-title">Settings</h2></div>
-    <button id="closeSettings" title="Close [Esc]" aria-label="Close settings">${ico('x')}</button>
+  <div class="s-top"><div>${ico('wing')}<h2 id="s-title">설정</h2></div>
+    <button id="closeSettings" title="닫기 [Esc]" aria-label="설정 닫기">${ico('x')}</button>
   </div>
-  <div class="s-tabs" role="tablist" aria-label="Settings">
+  <div class="s-tabs" role="tablist" aria-label="설정">
    ${Object.keys(tabs).map(t=>'<button id="s-tab-'+t+'" role="tab" aria-controls="s-'+t+'" data-tab="'+t+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[t]+'"/></svg>'+tabs[t]+'</button>').join('')}
   </div>
   <section id="s-video" role="tabpanel" aria-labelledby="s-tab-video">
-    <div class="s-kicker">Quality preset <span id="s-size"></span></div>
+    <div class="s-kicker">그래픽 품질 <span id="s-size"></span></div>
     <div class="s-presets">${levels.map((p,i)=>'<button data-preset="'+p+'"><i style="--level:'+(i+1)+'"></i>'+cap(p)+'</button>').join('')}</div>
     <div class="s-pairs">
-     ${select('resolution','Render scale')}${select('shadows','Shadows')}
-     ${select('aa','Anti-aliasing')}${select('reflections','Reflections')}
-     ${select('clouds','Cloud detail')}${check('occlusion','Contact shadows')}
-     ${check('bloom','Bloom')}${check('meter','FPS counter')}
+     ${select('resolution','렌더링 배율')}${select('shadows','그림자')}
+     ${select('aa','계단 현상 완화')}${select('reflections','반사')}
+     ${select('clouds','구름 디테일')}${check('occlusion','접촉 그림자')}
+     ${check('bloom','빛 번짐')}${check('meter','FPS 표시')}
     </div>
-    ${check('adaptive','Adaptive resolution','Lower render scale during sustained frame drops.')}
+    ${check('adaptive','자동 해상도 조절','프레임 저하가 계속되면 렌더링 배율을 낮춥니다.')}
   </section>
   <section id="s-audio" role="tabpanel" aria-labelledby="s-tab-audio" hidden>
     ${audioRows.map(a=>range(...a)).join('')}
-    ${check('muted','Mute all','Keep your individual levels.')}
+    ${check('muted','모두 음소거','항목별 음량은 유지합니다.')}
   </section>
   <section id="s-controls" role="tabpanel" aria-labelledby="s-tab-controls" hidden>
-    <div class="s-pairs">${check('enabled','Controller input')}${check('invertY','Invert look Y')}</div>
-    ${range('sensitivity','Look sensitivity','Right stick',30,250,5)}
-    ${range('deadzone','Stick dead zone','Increase if the camera drifts',4,35)}
-    <div class="s-kicker">Button guide <span id="s-pad"></span></div>
+    <div class="s-pairs">${check('enabled','컨트롤러 입력')}${check('invertY','상하 시점 반전')}</div>
+    ${range('sensitivity','시점 감도','오른쪽 스틱',30,250,5)}
+    ${range('deadzone','스틱 데드존','시점이 저절로 움직이면 값을 높이세요',4,35)}
+    <div class="s-kicker">버튼 안내 <span id="s-pad"></span></div>
     <div id="s-layout"><button data-family="xbox">Xbox</button><button data-family="ps">PlayStation</button></div>
     <dl id="s-guide"></dl>
   </section>
-  <div class="s-bottom"><button id="s-reset">${ico('restore')}Reset tab</button><small id="s-save">Saved on this device</small><button id="s-done">Done</button></div>
+  <div class="s-bottom"><button id="s-reset">${ico('restore')}이 탭 초기화</button><small id="s-save">이 기기에 저장됨</small><button id="s-done">완료</button></div>
  </div>`
  function persist(){
-  try{localStorage.setItem(key,JSON.stringify(model));by('s-save').textContent='Saved on this device'}
-  catch{by('s-save').textContent='Session only'}
+  try{localStorage.setItem(key,JSON.stringify(model));by('s-save').textContent='이 기기에 저장됨'}
+  catch{by('s-save').textContent='이번 플레이에만 적용'}
  }
  function applyVideo(){
   graphics(video())
@@ -100,7 +100,7 @@ export function makeOptions({model,sound,graphics,muted,meter,before}){
   meter(video().meter)
  }
  function guide(){
-  by('s-pad').textContent=pad||'Press a button to connect'
+  by('s-pad').textContent=pad||'아무 버튼을 눌러 연결하세요'
   dlg.querySelectorAll('[data-family]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.family===family)))
   by('s-guide').innerHTML=padGuide32(family,pad).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
  }

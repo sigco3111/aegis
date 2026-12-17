@@ -28,7 +28,7 @@ export function makeCourse(scene){
     i++;ping()
     if(i===gates.length){
       const result=seconds.toFixed(2)
-      clear();notify('Finish   /   '+result+' s',6)
+      clear();notify('완주 / '+result+' s',6)
       return
     }
     g=gates[i]
@@ -39,7 +39,7 @@ export function makeCourse(scene){
   plane.rotateZ(seconds*.55)
   next.visible=i<gates.length-1
   if(next.visible){next.position.copy(gates[i+1]);next.lookAt(camera.position);next.scale.setScalar(next.position.y<=6?6.8:10)}
-  race.textContent='GATE  '+(i+1)+' / '+gates.length+'    ·    '+seconds.toFixed(1)+' s'
+  race.textContent='게이트'+(i+1)+' / '+gates.length+'    ·    '+seconds.toFixed(1)+' s'
   const point=g.clone().applyMatrix4(camera.matrixWorldInverse)
   const behind=point.z>=0
   if(behind)point.z=-.01

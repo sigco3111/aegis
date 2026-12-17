@@ -12,27 +12,27 @@ const caps=(family,label)=>family==='ps'?(label==='DualShock 4'?ps.map((x,i)=>i=
 export function padGuide32(family='xbox',label=''){
  const [a,b,x,y,l,r,lt,rt,back,start,ls,rs]=caps(family,label)
  return [
-  ['Left / right stick','Move / steer and aim'],
-  [a+' / '+b,'Lift off, climb or kick off a wall / descend and land'],
-  [r+' / '+ls,'Hold to sprint or boost / hold to drift'],
-  ['Forward + '+r,'Launch from the tower runway'],
-  [rt+' / '+lt,'Palm fire / twin beams'],
-  ['↑  →  ↓  ←','Chest beam / salvo / hold for fire jets / solar sweep'],
-  [l+' + ↑  →  ↓  ←','Shield / hold to tether / shock wave / fracture'],
-  [x+' / '+y+' / '+rs,'Strike / guard or parry / focus target'],
-  [l+' + '+x+' / '+l+' + '+y,'Dodge / lift or throw a car'],
-  [l+' + '+b,'Dive slam or drop car'],
-  [l+' + '+a,'Flip, steer sideways to corkscrew or pull back on foot to vault'],
-  [l+' + '+lt+' / '+l+' + '+rt,'Vertical loop / air dash'],
-  [l+' + '+ls+' / '+l+' + '+rs,'Reverse / toggle flight'],
-  ['Double flick ← / →','Barrel roll in flight with the left stick'],
-  [back+' + ↑ / ↓','Return to tower / visit Northstar Pier'],
-  [back+' + ← / →','Lighting / weather'],
-  [x+' / '+y+' at rides','Choose the next ride / board or exit'],
-  [start+' / '+back,'Pause or resume / flight manual'],
-  [a+' / '+b,'Select / back in menus. Use the right stick to scroll.'],
-  [l+' / '+r,'Previous / next suit or settings tab'],
-  [x+' / '+y+' at home','Hangar / replay assembly. Rotate with the right stick.']
+  ['왼쪽 / 오른쪽 스틱','이동 / 조종 및 조준'],
+  [a+' / '+b,'이륙, 상승 또는 벽 차기 / 하강 및 착륙'],
+  [r+' / '+ls,'길게 눌러 질주 또는 부스트 / 길게 눌러 드리프트'],
+  ['전진 + '+r,'타워 발사대에서 이륙'],
+  [rt+' / '+lt,'손바닥 사격 / 쌍열 빔'],
+  ['↑  →  ↓  ←','흉부 빔 / 일제사격 / 길게 눌러 화염 분사 / 태양 휩쓸기'],
+  [l+' + ↑  →  ↓  ←','방벽 / 길게 눌러 견인 / 충격파 / 지면 파쇄'],
+  [x+' / '+y+' / '+rs,'타격 / 방어 또는 받아치기 / 표적 고정'],
+  [l+' + '+x+' / '+l+' + '+y,'회피 / 차량을 들거나 던지기'],
+  [l+' + '+b,'급강하 공격 또는 차량 투하'],
+  [l+' + '+a,'공중제비. 옆으로 조종하면 코르크스크루, 지상에서 당기면 뒤로 뛰어오르기'],
+  [l+' + '+lt+' / '+l+' + '+rt,'수직 루프 / 공중 돌진'],
+  [l+' + '+ls+' / '+l+' + '+rs,'반전 / 비행 전환'],
+  ['왼쪽 / 오른쪽으로 두 번 튕기기','비행 중 왼쪽 스틱으로 배럴 롤'],
+  [back+' + ↑ / ↓','타워 복귀 / 노스스타 부두 방문'],
+  [back+' + ← / →','조명 / 날씨'],
+  [x+' / '+y+' (탑승구)','다음 놀이기구 선택 / 타기 또는 내리기'],
+  [start+' / '+back,'일시 정지 또는 계속 / 비행 교본'],
+  [a+' / '+b,'메뉴 선택 / 뒤로. 오른쪽 스틱으로 스크롤.'],
+  [l+' / '+r,'이전 / 다음 슈트 또는 설정 탭'],
+  [x+' / '+y+' (메인 메뉴)','격납고 / 조립 다시 보기. 오른쪽 스틱으로 회전.']
  ]
 }
 
@@ -124,15 +124,15 @@ function manualPrompts(doc,keys,replace,original){
    .replace('both keys','both controls').replace(/double-tap stick ← or stick →/g,'flick the left stick twice to either side')
  const keycap=s=>dir[s]||labels[s]||s.replace(/\b[A-Z]+\b/g,k=>dir[k]||labels[k]||k)
  const overrides={
-  'LMB / RMB':[rt+' / '+lt,rt+' fires palm pulses. Hold '+lt+' for twin beams.'],
-  '3 / 4':['↓ / ←','Hold ↓ for fire jets or tap ← for Solar sweep. Hold '+r+' to boost while firing.'],
-  'Esc / P':[start,'Pause and resume flight. Press '+b+' to close an open panel.'],
-  R:[start,'Choose Restore city in the pause menu or press '+a+' to retry a failed patrol.'],
-  M:['Audio','Use Mute all in Settings.'],
-  F3:['Graphics','Use FPS counter in Settings.'],
-  '1 – 9':[l+' / '+r,'Preview the previous or next suit.'],
-  Drag:['Right stick','Rotate the suit on the platform. Press '+rt+' to inspect it.'],
-  Y:[y,'Replay the suit assembly.']
+  'LMB / RMB':[rt+' / '+lt,rt+'는 손바닥 펄스입니다. '+lt+'를 길게 눌러 쌍열 빔을 쏩니다.'],
+  '3 / 4':['↓ / ←','↓를 길게 누르면 화염 분사, ←를 누르면 태양 휩쓸기입니다. 사격 중 '+r+'로 부스트합니다.'],
+  'Esc / P':[start,'일시 정지하거나 비행을 계속합니다. '+b+'로 열린 창을 닫습니다.'],
+  R:[start,'일시 정지 메뉴에서 도시 복구를 선택하거나 '+a+'를 눌러 순찰을 재시도합니다.'],
+  M:['소리','설정에서 모두 음소거를 켜세요.'],
+  F3:['그래픽','설정에서 FPS 표시를 켜세요.'],
+  '1 – 9':[l+' / '+r,'이전 또는 다음 슈트를 미리 봅니다.'],
+  '드래그':['오른쪽 스틱','발판의 슈트를 회전합니다. '+rt+'로 자세히 살펴봅니다.'],
+  Y:[y,'슈트 조립을 다시 봅니다.']
  }
  return ()=>{
    doc.querySelectorAll('#trickList kbd,#coach kbd').forEach(el=>replace(el,keycap))
@@ -141,10 +141,10 @@ function manualPrompts(doc,keys,replace,original){
      const desc=el.nextElementSibling
      if(!desc)return
      const key=original(el)
-     const override=key==='G'?(original(desc).startsWith('Northstar')?
-       [back+'+↓','Northstar Pier. Press '+x+' to select a ride at the gate and '+y+' to board or exit. Use the right stick to look around.']:
-       [x,'Open the hangar to preview suits. Press '+b+' to return to the menu.']):
-       key==='← / →'?[key,'Browse suits in the hangar. Press '+a+' to equip.']:overrides[key]
+     const override=key==='G'?(/^(?:Northstar|노스스타)/.test(original(desc))?
+       [back+'+↓','노스스타 부두. 탑승구에서 '+x+'로 놀이기구를 선택하고 '+y+'로 타거나 내립니다. 오른쪽 스틱으로 둘러봅니다.']:
+       [x,'격납고에서 슈트를 미리 봅니다. '+b+'로 메뉴에 돌아갑니다.']):
+       key==='← / →'?[key,'격납고에서 슈트를 둘러봅니다. '+a+'로 장착합니다.']:overrides[key]
      replace(el,override?()=>override[0]:keycap)
      replace(desc,override?()=>override[1]:describe)
    })
