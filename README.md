@@ -1,139 +1,69 @@
-<p align="center">
-  <a href="https://aegis.mnimiy.com"><img src="docs/media/banner.svg" width="100%" alt="AEGIS. Fly, fight and destroy."></a>
-</p>
+# 이지스 (AEGIS) 한국어판
 
-<h3 align="center">A destructible city and a pair of rocket boots.</h3>
+**파괴 가능한 3D 도시를 강화 슈트로 나는 브라우저 비행 샌드박스입니다.** 격납고에서 슈트를 고른 뒤 도시를 자유롭게 날거나 순찰, 게이트 레이스, 침공에 도전할 수 있습니다.
 
-<p align="center">
-  <a href="src/main.js"><img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-182439?style=flat-square&amp;logo=javascript&amp;logoColor=F7DF1E"></a>
-  <a href="src/view.js"><img alt="Three.js" src="https://img.shields.io/badge/Three.js-182439?style=flat-square&amp;logo=threedotjs"></a>
-  <a href="src/index.html"><img alt="HTML" src="https://img.shields.io/badge/HTML-182439?style=flat-square&amp;logo=html5&amp;logoColor=FF865F"></a>
-  <a href="src/style.css"><img alt="CSS" src="https://img.shields.io/badge/CSS-182439?style=flat-square&amp;logo=css&amp;logoColor=AC9AFF"></a>
-  <a href="models/generators/"><img alt="Python" src="https://img.shields.io/badge/Python-182439?style=flat-square&amp;logo=python&amp;logoColor=8DCAFF"></a>
-  <a href="models/"><img alt="Blender" src="https://img.shields.io/badge/Blender-182439?style=flat-square&amp;logo=blender&amp;logoColor=FFAE54"></a>
-</p>
+[한국어판 플레이](https://sigco3111.github.io/aegis/) · [모션 실험실](https://sigco3111.github.io/aegis/motion-lab.html) · [원본 저장소](https://github.com/Mnilax/aegis) · [원작 플레이](https://aegis.mnimiy.com/) · [원문 README](README.en.md) · [크레딧과 에셋 출처](CREDITS.md)
 
-<p align="center">
-  <strong>JavaScript</strong> runs the game in your browser. <strong>Three.js</strong> renders the city with WebGL.<br>
-  <strong>Python</strong> scripts build models and animations in <strong>Blender</strong>. The menus and HUD use <strong>HTML and CSS</strong>.
-</p>
+## 실행 화면
 
-<p align="center">
-  <a href="https://aegis.mnimiy.com"><strong>Play AEGIS ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#run-it-locally">Quick start</a> &nbsp; · &nbsp;
-  <a href="#build-with-an-agent">Agent quick start</a> &nbsp; · &nbsp;
-  <a href="#flight-math">Flight math</a> &nbsp; · &nbsp;
-  <a href="#development-guide">Development</a> &nbsp; · &nbsp;
-  <a href="src/">Source code</a> &nbsp; · &nbsp;
-  <a href="models/">3D models</a> &nbsp; · &nbsp;
-  <a href="#credits">Credits</a>
-</p>
+아래 이미지는 한국어 빌드를 실제 브라우저에서 실행해 캡처했습니다. 모바일 이미지는 390 px 너비의 터치 에뮬레이션입니다.
 
-[![Titan in the suit hangar](docs/media/hangar.jpg)](https://aegis.mnimiy.com)
+![한국어 격납고와 자유 비행 메뉴](docs/media/ko-home.svg)
 
-Pick a suit. Hold **W + Shift** to launch from the tower. Thread the bridge cables, skim the harbor and touch down on a moving boat. Head above the clouds to find Meridian. Take out a rotor and watch the deck tilt under your feet.
+| 터치 조작 안내 | 터치 이륙 |
+| --- | --- |
+| ![모바일 터치 조작 안내](docs/media/ko-mobile-help.svg) | ![모바일 터치 조이스틱으로 타워에서 이륙](docs/media/ko-mobile-flight.svg) |
 
-| Free flight · Harbor | Meridian · Above the skyline |
-|:---:|:---:|
-| ![A moving boat at sunset](docs/media/harbor.jpg) | ![Meridian above the cloud deck](docs/media/meridian.jpg) |
-| **Invasion · Street level** | **Invasion · Portal** |
-| ![A capital ship passing between buildings](docs/media/fleet.jpg) | ![Approaching the rift](docs/media/rift.jpg) |
+## 플레이 모드
 
-In **Invasion**, follow the beams to find the relays shielding the central tower. As the shield returns, watch the skyline for fresh relays. Close the rift to cut off reinforcements.
+| 모드 | 할 수 있는 일 |
+| --- | --- |
+| 자유 비행 | 이지스 타워에서 출격해 도시, 교량, 항구를 둘러봅니다. |
+| 도시 순찰 | 도시 곳곳의 사건에 대응합니다. 중계기를 지키거나 정예 표적을 추적합니다. |
+| 침공 | 중계기를 파괴해 방벽을 해제하고 코어를 공격합니다. 방벽이 복구되면 새 중계기를 찾아야 합니다. |
+| 게이트 레이스 | 공중 게이트를 차례로 통과하고 시간을 기록합니다. |
+| 노스스타 부두 | 롤러코스터, 그네 등 놀이기구에 탑승합니다. |
+| 메리디언 | 일시 정지 메뉴에서 구름 위 공중 기지로 이동합니다. |
+| 격납고 / 모션 실험실 | 격납고에서는 27종 슈트를 둘러보고 장착합니다. 모션 실험실에서는 슈트별 애니메이션과 효과를 프레임 단위로 확인합니다. |
 
-Press **H** in the hangar for controls and flight tricks.
+## 출격과 조작
 
-## Run it locally
+| 동작 | 키보드 / 마우스 |
+| --- | --- |
+| 타워에서 발사 | `W` + `Shift` 길게 누르기 |
+| 이동 / 조준 | `W` `A` `S` `D` / 마우스 또는 방향키 |
+| 상승 / 하강 | `Space` / `C` 또는 왼쪽 `Ctrl` |
+| 부스트 / 특수 기동 | `Shift` / `U`, `V`, `Z`, `B` 등 |
+| 기본 공격 / 기술 | 마우스 좌·우 버튼 / `1`~`6`, `Q`, `X` |
+| 비행 교본 / 일시 정지 | `H` / `P` 또는 `Esc` |
+| 재시작 | 플레이 중 `R`, 또는 일시 정지 메뉴의 **도시 복구** |
 
-Use Git, [Node.js 24 with npm](.github/workflows/check.yml) and a browser with WebGL 2. Blender is optional. For a smaller project with just the pilot and a new flight course, [skip to the starter](#make-your-own-game).
+휴대폰에서는 화면 왼쪽을 밀어 조종하고 오른쪽을 밀어 조준합니다. 발사대에서는 왼쪽 스틱을 끝까지 위로 밀어 유지하세요. 오른쪽 버튼으로 상승, 하강, 부스트와 특수기를 쓸 수 있습니다. 메인 메뉴의 **조작 및 기동**을 누르면 터치 교본이 열립니다.
+
+## 로컬 실행과 빌드
+
+Node.js 24와 WebGL 2를 지원하는 브라우저가 필요합니다. Blender는 3D 소스 편집 시에만 필요합니다.
 
 ```sh
-git clone --depth 1 https://github.com/Mnilax/aegis.git
-cd aegis
-npm run setup
+npm ci --ignore-scripts --include=dev --no-audit --no-fund
+npm run build
+npm run check
 npm start
 ```
 
-`setup` replaces local dependencies using the lockfile with install scripts disabled, builds the game and Motion Lab, then verifies the output. For later edits, run `npm run build` and refresh the browser.
+빌드 결과는 `dist/AEGIS.html`과 `dist/Motion Lab.html`입니다. 3D 모델, 오디오, 텍스처와 글꼴을 HTML에 내장하므로, 빌드한 파일은 외부 CDN이나 별도 서버 없이 열 수 있습니다. GitHub Pages에서는 빌드된 게임 파일을 `index.html`로 사용하고 모션 실험실과 함께 배치합니다.
 
-Open [the game](http://127.0.0.1:4173/) or [Motion Lab](http://127.0.0.1:4173/lab). To play offline, open `dist/AEGIS.html` directly. It embeds the game code, audio, fonts, textures and meshes. The second file, `dist/Motion Lab.html`, lets you step through suit animations frame by frame.
+### 기술 구성과 변경 범위
 
-| Input | Action |
-|---|---|
-| **W A S D** + mouse | Move and steer |
-| **Space** / **C** | Lift off and climb / descend and land |
-| **Shift** / **F** | Boost / toggle flight |
-| **LMB** / **RMB** | Pulse / beam |
-| **7** / **G** / **Home** | Meridian / Northstar Pier / tower |
-| **H** | Open the manual, including Credits under System |
+- **JavaScript, Three.js, WebGL 2**: 렌더러, 비행 로직, 실시간 도시 파괴, 전투 시뮬레이션.
+- **HTML/CSS**: 격납고, 메뉴, 비행 HUD, 통계, 설정, 조작 안내 및 터치 패널.
+- **esbuild**: 게임과 실험실을 각각 독립 HTML로 묶습니다. 원본 모델 소스 및 생성 도구는 `models/`에 있습니다.
+- 메뉴, 비행 교본, 슈트 설명, 설정, HUD, 주요 모드 안내, 터치 UI 및 모션 실험실의 표시 문구를 한국어로 바꿨습니다. 엔진, 저장 키, 모델과 오디오 데이터는 변경하지 않았습니다.
+- 원본 로고, 3D 공간에 그려진 일부 영문 간판과 명판, 빌드 도구 메시지, 개발 문서·예제는 원문입니다. 콘솔이나 브라우저가 직접 표시하는 오류는 환경의 언어를 따릅니다.
 
-Touch controls appear on supported phones. Use the left thumb to move and swipe on the right to steer.
+## 크레딧과 라이선스
 
-## Build with an agent
+**AEGIS by Mnilax**
+[github.com/Mnilax/aegis](https://github.com/Mnilax/aegis) · [x.com/mnilax](https://x.com/mnilax)
 
-Use [AGENTS.md](AGENTS.md) with any coding assistant. Codex users can open this checkout and invoke [`$aegis-dev`](.agents/skills/aegis-dev/SKILL.md) from the project. The skill and the game sources live together. No global installation is required.
-
-**Copy this into a coding agent to start a new game**
-
-> Clone https://github.com/Mnilax/aegis with Git into a fresh folder. Read AGENTS.md and .agents/skills/aegis-dev/SKILL.md. Generate a separate Sky Relay project in a new sibling folder. Make the course easier by slowing the pilot and widening the gates. Build it, test it offline, and give me the playable file and the changed files. Keep it local.
-
-### Make your own game
-
-[![Sky Relay, a standalone flight course built with the AEGIS pilot](docs/media/sky-relay.jpg)](examples/sky-relay/)
-
-**Sky Relay** gives you the animated Titan pilot, a sunset harbor, a scored flight course and keyboard and touch controls. The generator copies the required source modules, meshes, animation clips, notices, build scripts and lockfile. You can move the finished project away from this checkout.
-
-From the AEGIS root, even before installing dependencies, run the following commands with Node.js 24 and npm. Choose a directory that does not exist.
-
-```sh
-npm run create-game -- ../my-game
-cd ../my-game
-npm run setup
-npm start
-```
-
-Open [Sky Relay](http://127.0.0.1:4174/) or `dist/index.html`. Edit [course.js](examples/sky-relay/course.js) in **your generated folder** for the route, suit and speed. Change [game.js](examples/sky-relay/game.js) for the rules. Run `npm run build` and `npm test` after edits. With Chrome or Chromium, `npm run test:browser` flies the course offline and saves screenshots in `artifacts/starter/`.
-
-### Extend AEGIS or reuse specific parts
-
-| Goal | Start here |
-|---|---|
-| Keep the full city, destruction and traffic | Use the [full setup](#run-it-locally) in your own checkout. Ask your agent to trace one change from the [module map](docs/ENGINE.md) to a test. |
-| Reuse the pilot or a building | Browse the [Blender sources and GLBs](models/). Read [how the game assembles meshes, pivots and motion](docs/DECISIONS.md) before changing an export. |
-| Bring the skill to an existing project | From the AEGIS root run `npm run install-skill -- ../existing-project`. This adds only `.agents/skills/aegis-dev/` there and refuses to replace an existing skill. |
-
-Keep the [license and credit links](CREDITS.md) with your work. The generated game includes both.
-
-## Flight math
-
-Land on a moving boat and let go of the controls. Your position changes as the boat crosses the harbor, but your running distance stays put. The game tracks where your feet are relative to the deck.
-
-| What you see | Calculation | Why it matters |
-|---|---|---|
-| [Airspeed](src/main.js) | `round(3.6 × √(vx² + vy² + vz²))` | A vertical climb counts toward speed. At 18 m/s forward and 24 m/s up, the display reads **108 km/h**. |
-| [A barrel roll](src/aero.js) | `s = u²(3 − 2u)`, then `turns = 0.2u + 0.8s` | The suit rolls fastest in the middle. It turns **63°** in the first quarter of the roll and reaches **180°** halfway through. |
-| [A moving deck](src/harbor.js) | `local = inverse(M₀) × foot`, then `foot′ = M₁ × local` | The old deck transform converts the contact point to local coordinates. The new transform carries that point through translation and rotation. |
-| [A glancing hit on the rift](src/altitude36.js) | `v′ = v − min(0, v · n) n` | The game cancels only the inward component of velocity along the outward unit normal `n`. The pilot can slide along the rim or fly away. |
-
-Here `u` is elapsed time divided by the roll duration, clamped to [0, 1]. The roll direction sets the sign. [Follow the calculations in the engine](docs/ENGINE.md#worked-examples).
-
-## Development guide
-
-[![Build and verify](https://github.com/Mnilax/aegis/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Mnilax/aegis/actions/workflows/check.yml) [![License](https://img.shields.io/badge/License-AEGIS_Attribution-86DEEA?style=flat-square)](LICENSE)
-
-| If you change… | Start here | Check the result |
-|---|---|---|
-| Suit animation | [Blender motion scene](models/blender/v32/motion/AEGIS-Motion.blend) → [clip exporter](models/generators/motion32.py) → [pose mixer](src/motion32.js) | [Motion tests](test/motion32.mjs) check that the arm moves and blend weights stay in range. Step through the pose in Motion Lab. |
-| Building damage | [Buildings](src/buildings.js) → [fracture geometry](src/fracture.js) | [Façade tests](test/facade32.mjs) check that surviving windows keep their texture coordinates. [Reset tests](test/destruction-queue.mjs) compare restored triangle indices against the original mesh. |
-| Moving platforms | [Harbor simulation](src/harbor.js) → [player movement](src/main.js) | [Deck tests](test/harbor.mjs) check that the pilot stays anchored while riding and moves independently after stepping off. |
-| Offline packaging | [Asset embedding](scripts/embed19.mjs) → [build](scripts/build.mjs) | [Release tests](test/release34.mjs) open the finished HTML in Chromium and flag external requests and page errors. |
-
-Run `npm test` for simulation checks and `npm run test:browser` for browser tests. See [the engine guide](docs/ENGINE.md) for browser setup and [the model library](models/) for editable scenes and game exports.
-
-[Contributing](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md) · [Hosting](docs/ENGINE.md#hosting)
-
-## Credits
-
-**[AEGIS](https://github.com/Mnilax/aegis) by [Mnilax](https://x.com/mnilax)**
-
-You can use, modify and sell the original code and models under the [AEGIS Attribution License](LICENSE). Keep the license with distributed files and credit the project and author with both links in your Credits and any end titles. See [the ready-to-copy credit and third-party notices](CREDITS.md).
+이 저장소는 원작자의 공식 한국어판이 아니라 한국어 번역과 정적 배포를 위한 포크입니다. 원작자가 이 포크를 승인하거나 보증한다는 뜻이 아닙니다. 원작 코드와 자체 제작 자료에는 [AEGIS Attribution License 1.0](LICENSE)이 적용됩니다. 타이탄(Titan) 모델은 원본 그대로이며 특정 제3자 캐릭터와 외형이 비슷해 보일 수 있습니다. 원작 라이선스는 제3자 캐릭터나 상표의 사용 권리를 부여하지 않으며, 이 포크는 해당 권리 보유자의 공식 작품이 아닙니다. 의존성, 글꼴, 오디오와 에셋의 별도 조건은 [CREDITS.md](CREDITS.md)를 참고하세요. 한국어 글꼴은 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr)의 한글 서브셋이며 [SIL OFL 1.1](src/OFL-AegisKorean.txt)을 따릅니다.
